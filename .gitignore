@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Rust
+rust_engine/target/
+
+# Lean / Lake
+lean_env/**/.lake/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.ltar
+*.c
+*.o
+
+# Large generated artifacts (keep small manifests/ and reports/)
+artifacts/
+*.sqlite
+*.db
+*.tmp
