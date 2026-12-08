@@ -1,0 +1,29 @@
+name = "mathlib_scout"
+defaultTargets = ["MathAbstract", "exporter", "verifier", "native_au"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MathAbstract"
+srcDir = "../std_scout"
+
+[[lean_exe]]
+name = "exporter"
+srcDir = "../std_scout"
+root = "MathAbstract.Exporter"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "verifier"
+srcDir = "../std_scout"
+root = "MathAbstract.Verifier"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "native_au"
+srcDir = "../std_scout"
+root = "MathAbstract.NativeAU"
+supportInterpreter = true

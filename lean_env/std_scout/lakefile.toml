@@ -1,0 +1,20 @@
+name = "std_scout"
+defaultTargets = ["MathAbstract", "exporter", "verifier", "native_au"]
+
+[[lean_lib]]
+name = "MathAbstract"
+
+[[lean_exe]]
+name = "exporter"
+root = "MathAbstract.Exporter"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "verifier"
+root = "MathAbstract.Verifier"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "native_au"
+root = "MathAbstract.NativeAU"
+supportInterpreter = true

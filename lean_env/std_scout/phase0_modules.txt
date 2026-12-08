@@ -1,0 +1,10 @@
+# Phase-0 Offline Init/Std ~3K Public Theorem Scout Slice (Lean v4.36.0)
+# 8 modules -> ~2,918 public theorems across Order, Option, List, Array, and HashMap
+Init.Data.Order.Classes
+Init.Data.Order.Lemmas
+Init.Data.Order.Opposite
+Init.Data.Order.Ord
+Init.Data.Option.Lemmas
+Init.Data.List.Lemmas
+Init.Data.Array.Lemmas
+Std.Data.HashMap.Lemmas
