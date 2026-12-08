@@ -6,7 +6,7 @@ name = "MathAbstract"
 
 [[lean_exe]]
 name = "exporter"
-root = "MathAbstract.Exporter"
+root = "ExporterMain"
 supportInterpreter = true
 
 [[lean_exe]]

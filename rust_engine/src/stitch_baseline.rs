@@ -396,6 +396,7 @@ fn evaluate_candidate<'a>(
         support_decls,
         support_modules,
         is_boilerplate_pattern: is_bp,
+        stitch_missed: false,
     })
 }
 

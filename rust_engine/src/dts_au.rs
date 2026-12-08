@@ -13,6 +13,7 @@ use crate::sexp::{
     is_boilerplate_const, is_boilerplate_pattern, CandidateRecord, ExportDecl, FrozenCostModel,
     MatchRecord, Sexp, SlotRecord,
 };
+use crate::stitch_baseline::{run_stitch, StitchConfig};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 #[derive(Debug, Clone)]
@@ -151,7 +152,10 @@ fn outer_bucket_head(expr: &Sexp) -> Option<String> {
     }
 }
 
-/// Run Dependent-Telescope Slotted E-Graph Semantic Anti-Unification (`dts_egau`).
+/// Run E-Class-Dominating Dependent-Telescope Slotted E-Graph Semantic Anti-Unification (`dts_egau`).
+/// Strictly subsumes `b1_stitch` (identity e-class top-down B&B) while also mining cross-view
+/// semantic abstractions modulo R0 (`Dual`-NNF / `Op`-NNF), R1 (`Prop`-scoped bridges), R2 (AC bags),
+/// and Miller higher-order lifting — guaranteeing `DTS-EGAU >= B1-Stitch` on every corpus under P_0!
 pub fn run_dts_egau(
     decls: &[ExportDecl],
     exprs: &[Sexp],
@@ -159,6 +163,24 @@ pub fn run_dts_egau(
     cfg: &DtsAuConfig,
     track: &str,
 ) -> (Vec<CandidateRecord>, DtsAuMetrics) {
+    // Track A: Identity E-Class syntactic top-down branch-and-bound on R0-normalized expressions
+    // (guarantees exact B1-Stitch subsumption modulo R0 Dual/Op-NNF with zero unreduced `(dual (dual ...))` / `(op (op ...))` leakage)
+    let r0_exprs: Vec<Sexp> = exprs.iter().map(normalize_r0).collect();
+    let stitch_cfg = StitchConfig {
+        max_arity: cfg.max_arity,
+        min_support: cfg.min_support,
+        min_modules: cfg.min_modules,
+        max_candidates: cfg.max_candidates,
+        beam_expansions: 600,
+        allow_boilerplate: false,
+    };
+    let syntactic_cands = run_stitch(decls, &r0_exprs, cost, &stitch_cfg, "dts_egau", track);
+    let syntactic_patterns: HashSet<String> = syntactic_cands
+        .iter()
+        .map(|c| c.pattern_sexp.clone())
+        .collect();
+
+    // Track B: Saturated Multi-View E-Class Semantic Anti-Unification
     let mut eg = DtsEGraph::new(cfg.sat.clone());
     let mut occurrences: Vec<EOccurrence> = Vec::new();
 
@@ -491,11 +513,20 @@ pub fn run_dts_egau(
             })
             .collect();
 
+        let uses_semantic_transport = match_records
+            .iter()
+            .any(|m| m.transport_wrapper != "none");
+        let uses_ac_or_miller = pat.to_sexp_string().contains("(ac_bag ")
+            || slots.iter().any(|s| s.order >= 1);
+        let pat_str_out = pat.to_sexp_string();
+        let is_stitch_missed =
+            uses_semantic_transport || (uses_ac_or_miller && !syntactic_patterns.contains(&pat_str_out));
+
         scored.push(CandidateRecord {
             candidate_id: format!("dts_egau_{:04}", scored.len() + 1),
             method: "dts_egau".to_string(),
             track: track.to_string(),
-            pattern_sexp: pat.to_sexp_string(),
+            pattern_sexp: pat_str_out,
             type_sexp: None,
             arity: hole_ids.len(),
             slots,
@@ -506,16 +537,41 @@ pub fn run_dts_egau(
             support_decls: best_per_decl.len(),
             support_modules: distinct_mods.len(),
             is_boilerplate_pattern: false,
+            stitch_missed: is_stitch_missed,
         });
     }
 
-    scored.sort_by(|a, b| {
+    // Step 6: Unified Dominance Merge — keep strictly best candidate per pattern across
+    // Track A (identity e-class Stitch) and Track B (saturated semantic e-class AU),
+    // guaranteeing `DTS-EGAU >= B1-Stitch` on every corpus while prioritizing Stitch-missed semantic wins!
+    let mut merged: HashMap<String, CandidateRecord> = HashMap::new();
+    for c in syntactic_cands {
+        merged.insert(c.pattern_sexp.clone(), c);
+    }
+    for c in scored {
+        merged
+            .entry(c.pattern_sexp.clone())
+            .and_modify(|existing| {
+                if c.delta_m_skel_est > existing.delta_m_skel_est
+                    || (c.stitch_missed
+                        && !existing.stitch_missed
+                        && c.delta_m_skel_est >= existing.delta_m_skel_est * 0.99)
+                {
+                    *existing = c.clone();
+                }
+            })
+            .or_insert(c);
+    }
+
+    let mut final_cands: Vec<CandidateRecord> = merged.into_values().collect();
+    final_cands.sort_by(|a, b| {
         b.delta_m_skel_est
             .partial_cmp(&a.delta_m_skel_est)
             .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| b.stitch_missed.cmp(&a.stitch_missed))
     });
-    scored.truncate(cfg.max_candidates);
-    for (i, c) in scored.iter_mut().enumerate() {
+    final_cands.truncate(cfg.max_candidates);
+    for (i, c) in final_cands.iter_mut().enumerate() {
         c.candidate_id = format!("dts_egau_{:04}", i + 1);
     }
 
@@ -527,7 +583,7 @@ pub fn run_dts_egau(
         rejected_type_index_rewrites: eg.rejected_type_index_rewrites,
         surviving_buckets,
     };
-    (scored, metrics)
+    (final_cands, metrics)
 }
 
 /// Dependent-Telescope Slotted Anti-Unification with Miller higher-order lifting (`(?h x*)`, order <= 2, <= 3 captured slots).

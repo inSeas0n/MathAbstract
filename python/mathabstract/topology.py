@@ -37,26 +37,95 @@ DEFAULT_CROSS_DB = Path(
     )
 )
 
-# Canonical 14 Subobject + FirstOrder.Language.Substructure families (deduplicated against AddSub* twins)
-SUBOBJECT_14_CANONICAL: list[tuple[str, str]] = [
-    ("Submodule", "Mathlib.Algebra.Module.Submodule.Defs"),
-    ("Subgroup", "Mathlib.Algebra.Group.Subgroup.Defs"),
-    ("Submonoid", "Mathlib.Algebra.Group.Submonoid.Defs"),
-    ("IntermediateField", "Mathlib.FieldTheory.IntermediateField.Basic"),
-    ("Subalgebra", "Mathlib.Algebra.Algebra.Subalgebra.Basic"),
-    ("Subsemiring", "Mathlib.Algebra.Ring.Subsemiring.Defs"),
-    ("Subring", "Mathlib.Algebra.Ring.Subring.Defs"),
-    ("LieSubmodule", "Mathlib.Algebra.Lie.Submodule"),
-    ("Subsemigroup", "Mathlib.Algebra.Group.Subsemigroup.Defs"),
-    ("Subfield", "Mathlib.Algebra.Field.Subfield.Defs"),
-    ("NonUnitalSubring", "Mathlib.RingTheory.NonUnitalSubring.Defs"),
-    ("FirstOrder.Language.Substructure", "Mathlib.ModelTheory.Substructures"),
-    ("NonUnitalSubsemiring", "Mathlib.RingTheory.NonUnitalSubsemiring.Defs"),
-    ("NonUnitalSubalgebra", "Mathlib.Algebra.Algebra.NonUnitalSubalgebra"),
+# Canonical 14 Verified Mathlib4 v4.36.0 Directed-Sup Subobject + ModelTheory.Substructure Families
+# (strictly deduplicated against AddSub* @[to_additive] twins)
+SUBOBJECT_14_CANONICAL: list[tuple[str, str, list[str]]] = [
+    (
+        "Subsemigroup",
+        "Mathlib.Algebra.Group.Subsemigroup.Defs",
+        ["Mathlib.Algebra.Group.Subsemigroup.Membership", "Mathlib.Algebra.Group.Subsemigroup.Lemmas"],
+    ),
+    (
+        "Submonoid",
+        "Mathlib.Algebra.Group.Submonoid.Defs",
+        ["Mathlib.Algebra.Group.Submonoid.Membership", "Mathlib.Algebra.Group.Submonoid.Pointwise"],
+    ),
+    (
+        "Subgroup",
+        "Mathlib.Algebra.Group.Subgroup.Defs",
+        ["Mathlib.Algebra.Group.Subgroup.Lattice", "Mathlib.Algebra.Group.Subgroup.Pointwise"],
+    ),
+    (
+        "Subsemiring",
+        "Mathlib.Algebra.Ring.Subsemiring.Defs",
+        ["Mathlib.Algebra.Ring.Subsemiring.Basic", "Mathlib.Algebra.Ring.Subsemiring.Pointwise"],
+    ),
+    (
+        "Subring",
+        "Mathlib.Algebra.Ring.Subring.Defs",
+        ["Mathlib.Algebra.Ring.Subring.Basic", "Mathlib.Algebra.Ring.Subring.Pointwise"],
+    ),
+    (
+        "NonUnitalSubsemiring",
+        "Mathlib.RingTheory.NonUnitalSubsemiring.Defs",
+        ["Mathlib.RingTheory.NonUnitalSubsemiring.Basic"],
+    ),
+    (
+        "NonUnitalSubring",
+        "Mathlib.RingTheory.NonUnitalSubring.Defs",
+        ["Mathlib.RingTheory.NonUnitalSubring.Basic"],
+    ),
+    (
+        "Submodule",
+        "Mathlib.Algebra.Module.Submodule.Defs",
+        ["Mathlib.LinearAlgebra.Span.Defs", "Mathlib.LinearAlgebra.Span.Basic"],
+    ),
+    (
+        "Subalgebra",
+        "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+        ["Mathlib.Algebra.Algebra.Subalgebra.Directed"],
+    ),
+    (
+        "NonUnitalSubalgebra",
+        "Mathlib.Algebra.Algebra.NonUnitalSubalgebra",
+        ["Mathlib.Algebra.Algebra.NonUnitalSubalgebra"],
+    ),
+    (
+        "NonUnitalStarSubalgebra",
+        "Mathlib.Algebra.Star.NonUnitalSubalgebra",
+        ["Mathlib.Algebra.Star.NonUnitalSubalgebra"],
+    ),
+    (
+        "Subfield",
+        "Mathlib.Algebra.Field.Subfield.Defs",
+        ["Mathlib.Algebra.Field.Subfield.Basic"],
+    ),
+    (
+        "IntermediateField",
+        "Mathlib.FieldTheory.IntermediateField.Basic",
+        ["Mathlib.FieldTheory.IntermediateField.Adjoin.Basic"],
+    ),
+    (
+        "FirstOrder.Language.Substructure",
+        "Mathlib.ModelTheory.Substructures",
+        ["Mathlib.ModelTheory.Substructures"],
+    ),
 ]
 
+# Directed-Sup closure property aliases normalized across snake/camel Mathlib conventions
+DIRECTED_SUP_ALIASES: dict[str, list[str]] = {
+    "coe_iSup_of_directed": ["coe_iSup_of_directed"],
+    "mem_iSup_of_directed": ["mem_iSup_of_directed"],
+    "coe_sSup_of_directedOn": ["coe_sSup_of_directedOn", "coe_sSup_of_directed_on"],
+    "mem_sSup_of_directedOn": ["mem_sSup_of_directedOn", "mem_sSup_of_directed_on", "mem_sSup_of_directed"],
+    "coe_iSup_eq_iUnion_finset_coe_biSup": ["coe_iSup_eq_iUnion_finset_coe_biSup"],
+    "coe_iSup_of_chain": ["coe_iSup_of_chain"],
+    "mem_iSup_of_chain": ["mem_iSup_of_chain"],
+    "isMulCommutative_iSup": ["isMulCommutative_iSup"],
+}
+
 # Core structural properties tracked across the 14 subobject families for Phase-2 FCA context seeding
-SUBOBJECT_KEY_SUFFIXES: list[str] = [
+SUBOBJECT_KEY_SUFFIXES: list[str] = list(DIRECTED_SUP_ALIASES.keys()) + [
     "ext",
     "le_def",
     "mem_top",
@@ -371,7 +440,9 @@ def seal_subobject_14_families(
         families: list[dict[str, Any]] = []
         all_def_mods: list[str] = []
 
-        for qualname, expected_mod in SUBOBJECT_14_CANONICAL:
+        all_directed_mods: list[str] = []
+
+        for qualname, expected_mod, directed_mods in SUBOBJECT_14_CANONICAL:
             row = cur.execute(
                 """
                 SELECT d.qualname, m.module_name, d.kind, d.in_degree
@@ -384,6 +455,9 @@ def seal_subobject_14_families(
             mod_name = row[1] if row else expected_mod
             in_deg = int(row[3]) if row else 0
             all_def_mods.append(mod_name)
+            for dm in directed_mods:
+                if dm not in all_directed_mods:
+                    all_directed_mods.append(dm)
 
             decl_rows = cur.execute(
                 """
@@ -397,19 +471,29 @@ def seal_subobject_14_families(
 
             thms = [r for r in decl_rows if r[2] in ("theorem", "lemma")]
             avg_out = sum(int(r[4]) for r in thms) / max(1, len(thms))
-            family_mods = sorted({r[3] for r in decl_rows} | {mod_name})
+            family_mods = sorted({r[3] for r in decl_rows} | {mod_name} | set(directed_mods))
             present_suffixes = {r[1] for r in decl_rows}
-            matched_attrs = sorted(s for s in SUBOBJECT_KEY_SUFFIXES if s in present_suffixes)
+            matched_attrs_set: set[str] = {s for s in SUBOBJECT_KEY_SUFFIXES if s in present_suffixes}
+            directed_present: dict[str, str] = {}
+            for canon_attr, aliases in DIRECTED_SUP_ALIASES.items():
+                for alias in aliases:
+                    if alias in present_suffixes:
+                        matched_attrs_set.add(canon_attr)
+                        directed_present[canon_attr] = f"{qualname}.{alias}"
+                        break
+            matched_attrs = sorted(matched_attrs_set)
 
             families.append(
                 {
                     "family": qualname,
                     "def_module": mod_name,
+                    "directed_sup_modules": list(directed_mods),
                     "in_degree": in_deg,
                     "total_decls": len(decl_rows),
                     "theorem_count": len(thms),
                     "avg_out_degree": round(avg_out, 3),
                     "modules": family_mods,
+                    "directed_sup_present": directed_present,
                     "present_attributes": matched_attrs,
                 }
             )
@@ -421,6 +505,8 @@ def seal_subobject_14_families(
         "phase": "phase2",
         "mathlib_tag": mathlib_tag,
         "family_count": len(families),
+        "directed_sup_attributes": list(DIRECTED_SUP_ALIASES.keys()),
+        "directed_sup_modules": all_directed_mods,
         "attribute_universe": list(SUBOBJECT_KEY_SUFFIXES),
         "import_meet": meet,
         "families": families,

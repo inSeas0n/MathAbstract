@@ -12,15 +12,16 @@ srcDir = "../std_scout"
 
 [[lean_exe]]
 name = "exporter"
-srcDir = "../std_scout"
-root = "MathAbstract.Exporter"
+root = "MathlibExporter"
 supportInterpreter = true
+moreLinkArgs = ["-Wl,--stack,67108864"]
 
 [[lean_exe]]
 name = "verifier"
 srcDir = "../std_scout"
 root = "MathAbstract.Verifier"
 supportInterpreter = true
+moreLinkArgs = ["-Wl,--stack,67108864"]
 
 [[lean_exe]]
 name = "native_au"

@@ -588,4 +588,5 @@ pub struct CandidateRecord {
     pub support_decls: usize,
     pub support_modules: usize,
     pub is_boilerplate_pattern: bool,
+    pub stitch_missed: bool,
 }

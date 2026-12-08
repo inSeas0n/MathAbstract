@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 pub type EClassId = usize;
 
-/// Canonical order-duality involutive constant swap table (R0 `Dual`-NNF).
+/// Canonical Mathlib4 `Order`/`Lattice`/`Galois`/`Heyting` involutive duality swap table (R0 `Dual`-NNF).
 pub fn dual_const_partner(name: &str) -> Option<&'static str> {
     match name {
         "Max.max" => Some("Min.min"),
@@ -22,6 +22,8 @@ pub fn dual_const_partner(name: &str) -> Option<&'static str> {
         "Bot.bot" => Some("Top.top"),
         "SupSet.sSup" => Some("InfSet.sInf"),
         "InfSet.sInf" => Some("SupSet.sSup"),
+        "sSup" => Some("sInf"),
+        "sInf" => Some("sSup"),
         "iSup" => Some("iInf"),
         "iInf" => Some("iSup"),
         "le_sup_left" => Some("inf_le_left"),
@@ -34,10 +36,40 @@ pub fn dual_const_partner(name: &str) -> Option<&'static str> {
         "bot_le" => Some("le_top"),
         "sup_le_sup" => Some("inf_le_inf"),
         "inf_le_inf" => Some("sup_le_sup"),
+        "sup_le_sup_left" => Some("inf_le_inf_left"),
+        "inf_le_inf_left" => Some("sup_le_sup_left"),
+        "sup_le_sup_right" => Some("inf_le_inf_right"),
+        "inf_le_inf_right" => Some("sup_le_sup_right"),
+        "sup_idem" => Some("inf_idem"),
+        "inf_idem" => Some("sup_idem"),
+        "sup_comm" => Some("inf_comm"),
+        "inf_comm" => Some("sup_comm"),
+        "sup_assoc" => Some("inf_assoc"),
+        "inf_assoc" => Some("sup_assoc"),
+        "sup_eq_left" => Some("inf_eq_left"),
+        "inf_eq_left" => Some("sup_eq_left"),
+        "sup_eq_right" => Some("inf_eq_right"),
+        "inf_eq_right" => Some("sup_eq_right"),
+        "sup_bot_eq" => Some("inf_top_eq"),
+        "inf_top_eq" => Some("sup_bot_eq"),
+        "bot_sup_eq" => Some("top_inf_eq"),
+        "top_inf_eq" => Some("bot_sup_eq"),
+        "sup_top_eq" => Some("inf_bot_eq"),
+        "inf_bot_eq" => Some("sup_top_eq"),
+        "top_sup_eq" => Some("bot_inf_eq"),
+        "bot_inf_eq" => Some("top_sup_eq"),
         "sSup_le" => Some("le_sInf"),
         "le_sInf" => Some("sSup_le"),
         "le_sSup" => Some("sInf_le"),
         "sInf_le" => Some("le_sSup"),
+        "iSup_le" => Some("le_iInf"),
+        "le_iInf" => Some("iSup_le"),
+        "le_iSup" => Some("iInf_le"),
+        "iInf_le" => Some("le_iSup"),
+        "iSup_const" => Some("iInf_const"),
+        "iInf_const" => Some("iSup_const"),
+        "iSup_mono" => Some("iInf_mono"),
+        "iInf_mono" => Some("iSup_mono"),
         "OrderDual.toDual" => Some("OrderDual.ofDual"),
         "OrderDual.ofDual" => Some("OrderDual.toDual"),
         "UpperBounds" => Some("LowerBounds"),
@@ -48,6 +80,38 @@ pub fn dual_const_partner(name: &str) -> Option<&'static str> {
         "IsLeast" => Some("IsGreatest"),
         "BddAbove" => Some("BddBelow"),
         "BddBelow" => Some("BddAbove"),
+        "IsMax" => Some("IsMin"),
+        "IsMin" => Some("IsMax"),
+        "IsTop" => Some("IsBot"),
+        "IsBot" => Some("IsTop"),
+        "GaloisInsertion" => Some("GaloisCoinsertion"),
+        "GaloisCoinsertion" => Some("GaloisInsertion"),
+        "GaloisConnection.l_sup" => Some("GaloisConnection.u_inf"),
+        "GaloisConnection.u_inf" => Some("GaloisConnection.l_sup"),
+        "GaloisConnection.l_bot" => Some("GaloisConnection.u_top"),
+        "GaloisConnection.u_top" => Some("GaloisConnection.l_bot"),
+        "GaloisConnection.l_sSup" => Some("GaloisConnection.u_sInf"),
+        "GaloisConnection.u_sInf" => Some("GaloisConnection.l_sSup"),
+        "GaloisConnection.l_iSup" => Some("GaloisConnection.u_iInf"),
+        "GaloisConnection.u_iInf" => Some("GaloisConnection.l_iSup"),
+        "Heyting.himp" => Some("SDiff.sdiff"),
+        "HImp.himp" => Some("SDiff.sdiff"),
+        "SDiff.sdiff" => Some("HImp.himp"),
+        "HasCompl.compl" => Some("HNot.hnot"),
+        "Compl.compl" => Some("HNot.hnot"),
+        "HNot.hnot" => Some("Compl.compl"),
+        "le_himp_iff" => Some("sdiff_le_iff"),
+        "sdiff_le_iff" => Some("le_himp_iff"),
+        "himp_top" => Some("bot_sdiff"),
+        "bot_sdiff" => Some("himp_top"),
+        "top_himp" => Some("sdiff_bot"),
+        "sdiff_bot" => Some("top_himp"),
+        "Monotone.sup" => Some("Monotone.inf"),
+        "Monotone.inf" => Some("Monotone.sup"),
+        "Antitone.sup" => Some("Antitone.inf"),
+        "Antitone.inf" => Some("Antitone.sup"),
+        "OrderHom.sup" => Some("OrderHom.inf"),
+        "OrderHom.inf" => Some("OrderHom.sup"),
         "Union.union" => Some("Inter.inter"),
         "Inter.inter" => Some("Union.union"),
         "Set.union" => Some("Set.inter"),
@@ -73,6 +137,8 @@ pub fn is_order_flip_rel(name: &str) -> bool {
             | "lt_trans"
             | "le_antisymm"
             | "GaloisConnection"
+            | "OrderHom"
+            | "OrderIso"
     )
 }
 
@@ -798,12 +864,22 @@ fn has_r1_redex(expr: &Sexp) -> bool {
             name,
             "Antitone"
                 | "OrderIso.toGaloisInsertion"
+                | "OrderIso.toGaloisCoinsertion"
+                | "OrderIso.toGaloisConnection"
                 | "GaloisInsertion.gc"
                 | "GaloisCoinsertion.gc"
                 | "OrderHom.monotone"
+                | "OrderIso.monotone"
+                | "OrderEmbedding.monotone"
                 | "StrictMono.monotone"
+                | "HeytingHom.toLatticeHom"
+                | "BiheytingHom.toHeytingHom"
+                | "OrderDual.toDual_le_toDual"
+                | "OrderDual.ofDual_le_ofDual"
+                | "le_himp_iff"
                 | "Eq"
                 | "Iff"
+                | "Set.image"
         ) && !args.is_empty();
     }
     false
@@ -832,8 +908,13 @@ fn apply_r1_rules(expr: &Sexp, _is_prop: bool) -> Vec<(Sexp, &'static str, f64)>
                     8.0,
                 ));
             }
-            // Forgetful functor bridges (witness: 6.0 bits)
-            "OrderHom.monotone" | "StrictMono.monotone" if !args.is_empty() => {
+            // Forgetful functor bridges into Monotone (witness: 6.0 bits)
+            "OrderHom.monotone"
+            | "OrderIso.monotone"
+            | "OrderEmbedding.monotone"
+            | "StrictMono.monotone"
+                if !args.is_empty() =>
+            {
                 let new_args: Vec<Sexp> = args.iter().map(|a| (*a).clone()).collect();
                 out.push((
                     curry_app(make_const_like(hd, "Monotone"), new_args),
@@ -841,7 +922,12 @@ fn apply_r1_rules(expr: &Sexp, _is_prop: bool) -> Vec<(Sexp, &'static str, f64)>
                     6.0,
                 ));
             }
-            "GaloisInsertion.gc" | "GaloisCoinsertion.gc" | "OrderIso.toGaloisConnection"
+            // Forgetful functor bridges into GaloisConnection (witness: 6.0 bits)
+            "GaloisInsertion.gc"
+            | "GaloisCoinsertion.gc"
+            | "OrderIso.toGaloisConnection"
+            | "OrderIso.toGaloisInsertion"
+            | "OrderIso.toGaloisCoinsertion"
                 if !args.is_empty() =>
             {
                 let new_args: Vec<Sexp> = args.iter().map(|a| (*a).clone()).collect();
@@ -849,6 +935,33 @@ fn apply_r1_rules(expr: &Sexp, _is_prop: bool) -> Vec<(Sexp, &'static str, f64)>
                     curry_app(make_const_like(hd, "GaloisConnection"), new_args),
                     "forgetful_galois",
                     6.0,
+                ));
+            }
+            // Forgetful functor bridges for Heyting/Biheyting homs (witness: 6.0 bits)
+            "HeytingHom.toLatticeHom" | "BiheytingHom.toHeytingHom" if !args.is_empty() => {
+                let new_args: Vec<Sexp> = args.iter().map(|a| (*a).clone()).collect();
+                out.push((
+                    curry_app(make_const_like(hd, "OrderHom"), new_args),
+                    "forgetful_order_hom",
+                    6.0,
+                ));
+            }
+            // OrderDual le equivalence normalization (witness: 5.0 bits)
+            "OrderDual.toDual_le_toDual" | "OrderDual.ofDual_le_ofDual" if !args.is_empty() => {
+                let new_args: Vec<Sexp> = args.iter().map(|a| (*a).clone()).collect();
+                out.push((
+                    curry_app(make_const_like(hd, "LE.le"), new_args),
+                    "dual_le_iff",
+                    5.0,
+                ));
+            }
+            // Heyting implication adjunction bridge (witness: 9.0 bits)
+            "le_himp_iff" if !args.is_empty() => {
+                let new_args: Vec<Sexp> = args.iter().map(|a| (*a).clone()).collect();
+                out.push((
+                    curry_app(make_const_like(hd, "GaloisConnection.le_iff_le"), new_args),
+                    "heyting_adj",
+                    9.0,
                 ));
             }
             // Symmetry of Eq / Iff on Prop-level goals (witness: Eq.symm / Iff.symm, 4.0 bits)

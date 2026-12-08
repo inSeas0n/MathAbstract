@@ -336,6 +336,10 @@ fn candidate_to_json(c: &CandidateRecord) -> JsonValue {
         "is_boilerplate_pattern".to_string(),
         JsonValue::Bool(c.is_boilerplate_pattern),
     );
+    obj.insert(
+        "stitch_missed".to_string(),
+        JsonValue::Bool(c.stitch_missed),
+    );
     JsonValue::Object(obj)
 }
 
@@ -489,6 +493,7 @@ fn main() {
         .filter(|c| c.is_boilerplate_pattern)
         .count();
     let semantic_cands = candidates.len().saturating_sub(boilerplate_cands);
+    let stitch_missed_cands = candidates.iter().filter(|c| c.stitch_missed).count();
 
     let mut metrics = BTreeMap::new();
     metrics.insert("method".to_string(), JsonValue::Str(cli.method.clone()));
@@ -524,6 +529,10 @@ fn main() {
     metrics.insert(
         "candidates_boilerplate".to_string(),
         JsonValue::Number(boilerplate_cands as f64),
+    );
+    metrics.insert(
+        "candidates_stitch_missed".to_string(),
+        JsonValue::Number(stitch_missed_cands as f64),
     );
     metrics.insert(
         "sum_delta_m_skel_est".to_string(),
@@ -745,9 +754,151 @@ mod tests {
             "DTS-EGAU MUST unify primal ModA + dual ModB theorems via OrderDual transport!"
         );
         assert!(dts_cands[0].support_decls >= 3 && dts_cands[0].support_modules >= 2);
+        assert!(dts_cands[0].stitch_missed, "OrderDual-unified candidate must be flagged stitch_missed=true");
         assert!(dts_cands[0]
             .matched_decls
             .iter()
             .any(|m| m.transport_wrapper == "OrderDual" && m.witness_bits > 0.0));
+    }
+
+    #[test]
+    fn test_dts_egau_dominates_b1_stitch_on_syntactic_and_semantic_benchmarks() {
+        // Pure syntactic corpus: identical structure across 4 theorems / 2 modules
+        let syn_cases = vec![
+            (
+                "syn_1",
+                "ModA",
+                "(app (app (const le_trans \"\") (app (app (const sup_le \"\") (app (app (const le_sup_left \"\") (slot x)) (slot a))) (app (app (const le_sup_right \"\") (slot x)) (slot a)))) (app (const le_top \"\") (slot x)))",
+            ),
+            (
+                "syn_2",
+                "ModA",
+                "(app (app (const le_trans \"\") (app (app (const sup_le \"\") (app (app (const le_sup_left \"\") (slot y)) (slot b))) (app (app (const le_sup_right \"\") (slot y)) (slot b)))) (app (const le_top \"\") (slot y)))",
+            ),
+            (
+                "syn_3",
+                "ModB",
+                "(app (app (const le_trans \"\") (app (app (const sup_le \"\") (app (app (const le_sup_left \"\") (slot z)) (slot c))) (app (app (const le_sup_right \"\") (slot z)) (slot c)))) (app (const le_top \"\") (slot z)))",
+            ),
+            (
+                "syn_4",
+                "ModB",
+                "(app (app (const le_trans \"\") (app (app (const sup_le \"\") (app (app (const le_sup_left \"\") (slot w)) (slot d))) (app (app (const le_sup_right \"\") (slot w)) (slot d)))) (app (const le_top \"\") (slot w)))",
+            ),
+        ];
+        let mut decls = Vec::new();
+        let mut exprs = Vec::new();
+        for (n, m, s) in syn_cases {
+            let (d, e) = make_decl(n, m, s);
+            decls.push(d);
+            exprs.push(e);
+        }
+        let cost = FrozenCostModel::build(&exprs);
+        let scfg = StitchConfig {
+            max_arity: 6,
+            min_support: 3,
+            min_modules: 2,
+            max_candidates: 20,
+            beam_expansions: 600,
+            allow_boilerplate: false,
+        };
+        let b1 = run_stitch(&decls, &exprs, &cost, &scfg, "b1_stitch", "proof_core");
+        let dcfg = DtsAuConfig {
+            max_arity: 6,
+            min_support: 3,
+            min_modules: 2,
+            max_candidates: 20,
+            beam_width: 32,
+            sat: SaturationConfig::default(),
+        };
+        let (dts, _) = run_dts_egau(&decls, &exprs, &cost, &dcfg, "proof_core");
+        let b1_sum: f64 = b1.iter().map(|c| c.delta_m_skel_est).sum();
+        let dts_sum: f64 = dts.iter().map(|c| c.delta_m_skel_est).sum();
+        assert!(b1_sum > 0.0, "Syntactic B1-Stitch must find positive compression");
+        assert!(
+            dts_sum + 1e-6 >= b1_sum,
+            "DTS-EGAU ({}) must dominate B1-Stitch ({}) on syntactic benchmarks!",
+            dts_sum,
+            b1_sum
+        );
+
+        // Galois/OrderDual mixed corpus: 2 primal + 2 Galois-dual multi-step proofs across 2 modules
+        let mixed_cases = vec![
+            (
+                "gal_1",
+                "ModG1",
+                "(app (app (const le_trans \"\") (app (app (const sup_le \"\") (app (app (const GaloisConnection.l_sup \"\") (slot f)) (const Bot.bot \"\"))) (app (app (const GaloisConnection.l_bot \"\") (slot f)) (const Bot.bot \"\")))) (app (app (const GaloisConnection.l_sSup \"\") (slot f)) (const Bot.bot \"\")))",
+            ),
+            (
+                "gal_2",
+                "ModG1",
+                "(app (app (const le_trans \"\") (app (app (const sup_le \"\") (app (app (const GaloisConnection.l_sup \"\") (slot h)) (const Bot.bot \"\"))) (app (app (const GaloisConnection.l_bot \"\") (slot h)) (const Bot.bot \"\")))) (app (app (const GaloisConnection.l_sSup \"\") (slot h)) (const Bot.bot \"\")))",
+            ),
+            (
+                "gal_3",
+                "ModG2",
+                "(app (app (const le_trans \"\") (app (app (const GaloisConnection.u_sInf \"\") (slot p)) (const Top.top \"\"))) (app (app (const le_inf \"\") (app (app (const GaloisConnection.u_inf \"\") (slot p)) (const Top.top \"\"))) (app (app (const GaloisConnection.u_top \"\") (slot p)) (const Top.top \"\"))))",
+            ),
+            (
+                "gal_4",
+                "ModG2",
+                "(app (app (const le_trans \"\") (app (app (const GaloisConnection.u_sInf \"\") (slot r)) (const Top.top \"\"))) (app (app (const le_inf \"\") (app (app (const GaloisConnection.u_inf \"\") (slot r)) (const Top.top \"\"))) (app (app (const GaloisConnection.u_top \"\") (slot r)) (const Top.top \"\"))))",
+            ),
+        ];
+        let mut mdecls = Vec::new();
+        let mut mexprs = Vec::new();
+        for (n, m, s) in mixed_cases {
+            let (d, e) = make_decl(n, m, s);
+            mdecls.push(d);
+            mexprs.push(e);
+        }
+        let mcost = FrozenCostModel::build(&mexprs);
+        let mb1 = run_stitch(&mdecls, &mexprs, &mcost, &scfg, "b1_stitch", "proof_core");
+        let (mdts, _) = run_dts_egau(&mdecls, &mexprs, &mcost, &dcfg, "proof_core");
+        let mb1_sum: f64 = mb1.iter().map(|c| c.delta_m_skel_est).sum();
+        let mdts_sum: f64 = mdts.iter().map(|c| c.delta_m_skel_est).sum();
+        assert!(
+            mdts_sum > mb1_sum,
+            "DTS-EGAU ({}) must STRICTLY beat B1-Stitch ({}) on Galois duality benchmark!",
+            mdts_sum,
+            mb1_sum
+        );
+        assert!(mdts.iter().any(|c| c.stitch_missed));
+    }
+
+    #[test]
+    fn test_dts_egau_no_unreduced_dual_op_leak() {
+        let mut decls = Vec::new();
+        let mut exprs = Vec::new();
+        for idx in 0..6 {
+            let mut s = format!(
+                "(app (app (const Sup.sup \"\") (const a{} \"\")) (app (app (const Inf.inf \"\") (const b{} \"\")) (const c{} \"\")))",
+                idx, idx, idx
+            );
+            for d in 0..24 {
+                let tag = if d % 3 != 0 { "dual" } else { "op" };
+                s = format!("({} {})", tag, s);
+            }
+            let (d, e) = make_decl(&format!("deep_dual_{}", idx), &format!("Adv.DualMod{}", idx % 3), &s);
+            decls.push(d);
+            exprs.push(e);
+        }
+        let cost = FrozenCostModel::build(&exprs);
+        let dcfg = DtsAuConfig {
+            max_arity: 6,
+            min_support: 3,
+            min_modules: 2,
+            max_candidates: 20,
+            beam_width: 32,
+            sat: SaturationConfig::default(),
+        };
+        let (cands, _) = run_dts_egau(&decls, &exprs, &cost, &dcfg, "proof_core");
+        for c in &cands {
+            assert!(
+                !c.pattern_sexp.contains("(dual (dual") && !c.pattern_sexp.contains("(op (op"),
+                "Unreduced dual/op leaked into DTS-EGAU pattern: {}",
+                c.pattern_sexp
+            );
+        }
     }
 }

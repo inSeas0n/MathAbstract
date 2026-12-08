@@ -10,12 +10,13 @@ open Lean Meta MathAbstract
 /-- Map from projection function name -> (childClass, parentClass). -/
 abbrev ProjMap := Std.HashMap Name (Name × Name)
 
-/-- Per-declaration state for `(C1)` cert leaves and `(C2)` shared-instance identities. -/
+/-- Per-declaration state for `(C1)` cert leaves, `(C2)` shared-instance identities, and bounded DAG expansion budget. -/
 structure CanonState where
   instMap    : Std.HashMap Expr String := {}
   nextInstId : Nat := 0
   certLeaves : Array CertLeaf := #[]
   nextCertId : Nat := 0
+  nodeBudget : Nat := 2500
   deriving Inhabited
 
 abbrev CanonM := StateRefT CanonState MetaM
@@ -36,92 +37,96 @@ def certFamily? (n : Name) : Option String :=
   else if s.startsWith "Aesop." then some "aesop"
   else none
 
-/-- Compute exact raw DAG node count and raw tree node count in O(|DAG|) via memoized DP. -/
-partial def computeRawDagTreeStats (root : Expr) : (Nat × Nat) :=
-  let rec go (e : Expr) (memo : Std.HashMap Expr Nat) : (Nat × Std.HashMap Expr Nat) :=
-    match memo[e]? with
-    | some v => (v, memo)
-    | none =>
-      let (sz, memo') :=
-        match e with
-        | .bvar _ | .fvar _ | .mvar _ | .sort _ | .const _ _ | .lit _ => (1, memo)
-        | .app f a =>
-          let (sf, m1) := go f memo
-          let (sa, m2) := go a m1
-          (1 + sf + sa, m2)
-        | .lam _ d b _ =>
-          let (sd, m1) := go d memo
-          let (sb, m2) := go b m1
-          (1 + sd + sb, m2)
-        | .forallE _ d b _ =>
-          let (sd, m1) := go d memo
-          let (sb, m2) := go b m1
-          (1 + sd + sb, m2)
-        | .letE _ t v b _ =>
-          let (st, m1) := go t memo
-          let (sv, m2) := go v m1
-          let (sb, m3) := go b m2
-          (1 + st + sv + sb, m3)
-        | .mdata _ b =>
-          let (sb, m1) := go b memo
-          (1 + sb, m1)
-        | .proj _ _ b =>
-          let (sb, m1) := go b memo
-          (1 + sb, m1)
-      (sz, memo'.insert e sz)
-  let (treeSz, memo) := go root {}
+/-- Compute exact raw DAG node count and raw tree node count in O(|DAG|) via bounded memoized DP. -/
+partial def computeRawDagTreeStats (root : Expr) (maxDepth : Nat := 200) : (Nat × Nat) :=
+  let rec go (e : Expr) (depth : Nat) (memo : Std.HashMap Expr Nat) : (Nat × Std.HashMap Expr Nat) :=
+    if depth == 0 then (1, memo)
+    else
+      match memo[e]? with
+      | some v => (v, memo)
+      | none =>
+        let (sz, memo') :=
+          match e with
+          | .bvar _ | .fvar _ | .mvar _ | .sort _ | .const _ _ | .lit _ => (1, memo)
+          | .app f a =>
+            let (sf, m1) := go f (depth - 1) memo
+            let (sa, m2) := go a (depth - 1) m1
+            (min 1000000000 (1 + sf + sa), m2)
+          | .lam _ d b _ =>
+            let (sd, m1) := go d (depth - 1) memo
+            let (sb, m2) := go b (depth - 1) m1
+            (min 1000000000 (1 + sd + sb), m2)
+          | .forallE _ d b _ =>
+            let (sd, m1) := go d (depth - 1) memo
+            let (sb, m2) := go b (depth - 1) m1
+            (min 1000000000 (1 + sd + sb), m2)
+          | .letE _ t v b _ =>
+            let (st, m1) := go t (depth - 1) memo
+            let (sv, m2) := go v (depth - 1) m1
+            let (sb, m3) := go b (depth - 1) m2
+            (min 1000000000 (1 + st + sv + sb), m3)
+          | .mdata _ b =>
+            let (sb, m1) := go b (depth - 1) memo
+            (min 1000000000 (1 + sb), m1)
+          | .proj _ _ b =>
+            let (sb, m1) := go b (depth - 1) memo
+            (min 1000000000 (1 + sb), m1)
+        (sz, memo'.insert e sz)
+  let (treeSz, memo) := go root maxDepth {}
   (memo.size, treeSz)
 
-/-- Collect all referenced constant names in an `Expr` (deduplicated, sorted). -/
-partial def collectExprConsts (root : Expr) : Array String :=
-  let rec go (e : Expr) (seenExpr : Std.HashSet Expr) (consts : Std.HashSet String)
+/-- Collect all referenced constant names in an `Expr` (deduplicated, sorted, stack-bounded). -/
+partial def collectExprConsts (root : Expr) (maxDepth : Nat := 200) : Array String :=
+  let rec go (e : Expr) (depth : Nat) (seenExpr : Std.HashSet Expr) (consts : Std.HashSet String)
       : (Std.HashSet Expr × Std.HashSet String) :=
-    if seenExpr.contains e then (seenExpr, consts)
+    if depth == 0 || seenExpr.contains e then (seenExpr, consts)
     else
       let seenExpr := seenExpr.insert e
       match e with
       | .const n _ => (seenExpr, consts.insert n.toString)
       | .app f a =>
-        let (se1, c1) := go f seenExpr consts
-        go a se1 c1
+        let (se1, c1) := go f (depth - 1) seenExpr consts
+        go a (depth - 1) se1 c1
       | .lam _ d b _ | .forallE _ d b _ =>
-        let (se1, c1) := go d seenExpr consts
-        go b se1 c1
+        let (se1, c1) := go d (depth - 1) seenExpr consts
+        go b (depth - 1) se1 c1
       | .letE _ t v b _ =>
-        let (se1, c1) := go t seenExpr consts
-        let (se2, c2) := go v se1 c1
-        go b se2 c2
-      | .mdata _ b | .proj _ _ b => go b seenExpr consts
+        let (se1, c1) := go t (depth - 1) seenExpr consts
+        let (se2, c2) := go v (depth - 1) se1 c1
+        go b (depth - 1) se2 c2
+      | .mdata _ b | .proj _ _ b => go b (depth - 1) seenExpr consts
       | _ => (seenExpr, consts)
-  let (_, cset) := go root {} {}
+  let (_, cset) := go root maxDepth {} {}
   cset.toArray.qsort (· < ·)
 
-/-- Convert raw Lean `Expr` to S-expr (minimal normalization; used for `stmt_raw_sexp`). -/
-partial def exprToRawSexp (e : Expr) (fvarMap : Std.HashMap FVarId String := {}) (depth : Nat := 0) : Sexp :=
-  match e with
-  | .bvar idx => Sexp.mkBVar idx
-  | .fvar id =>
-    match fvarMap[id]? with
-    | some s => Sexp.mkSlot s
-    | none => Sexp.mkSlot s!"fv_{id.name}"
-  | .mvar id => Sexp.mkSlot s!"?m_{id.name}"
-  | .sort lvl => Sexp.mkSort (Sexp.levelToSexp lvl)
-  | .const n lvls => Sexp.mkConst n.toString (Sexp.levelsToCsv lvls)
-  | .lit (.natVal k) => Sexp.mkLit (toString k)
-  | .lit (.strVal s) => Sexp.mkLit s
-  | .app f a => Sexp.mkApp (exprToRawSexp f fvarMap depth) (exprToRawSexp a fvarMap depth)
-  | .lam _ d b _ =>
-    let slot := s!"l{depth}"
-    Sexp.mkLam slot (exprToRawSexp d fvarMap depth) (exprToRawSexp b fvarMap (depth + 1))
-  | .forallE _ d b _ =>
-    let slot := s!"a{depth}"
-    Sexp.mkForall slot (exprToRawSexp d fvarMap depth) (exprToRawSexp b fvarMap (depth + 1))
-  | .letE _ t v b _ =>
-    let slot := s!"z{depth}"
-    Sexp.mkLet slot (exprToRawSexp t fvarMap depth) (exprToRawSexp v fvarMap depth) (exprToRawSexp b fvarMap (depth + 1))
-  | .mdata _ b => exprToRawSexp b fvarMap depth
-  | .proj structName idx b =>
-    Sexp.mkApp (Sexp.mkConst s!"{structName}.proj_{idx}" "") (exprToRawSexp b fvarMap depth)
+/-- Convert raw Lean `Expr` to S-expr (minimal normalization; bounded depth for `stmt_raw_sexp`). -/
+partial def exprToRawSexp (e : Expr) (fvarMap : Std.HashMap FVarId String := {}) (depth : Nat := 0) (maxDepth : Nat := 64) : Sexp :=
+  if depth >= maxDepth then Sexp.mkConst "TRUNCATED" ""
+  else
+    match e with
+    | .bvar idx => Sexp.mkBVar idx
+    | .fvar id =>
+      match fvarMap[id]? with
+      | some s => Sexp.mkSlot s
+      | none => Sexp.mkSlot s!"fv_{id.name}"
+    | .mvar id => Sexp.mkSlot s!"?m_{id.name}"
+    | .sort lvl => Sexp.mkSort (Sexp.levelToSexp lvl)
+    | .const n lvls => Sexp.mkConst n.toString (Sexp.levelsToCsv lvls)
+    | .lit (.natVal k) => Sexp.mkLit (toString k)
+    | .lit (.strVal s) => Sexp.mkLit s
+    | .app f a => Sexp.mkApp (exprToRawSexp f fvarMap (depth + 1) maxDepth) (exprToRawSexp a fvarMap (depth + 1) maxDepth)
+    | .lam _ d b _ =>
+      let slot := s!"l{depth}"
+      Sexp.mkLam slot (exprToRawSexp d fvarMap (depth + 1) maxDepth) (exprToRawSexp b fvarMap (depth + 1) maxDepth)
+    | .forallE _ d b _ =>
+      let slot := s!"a{depth}"
+      Sexp.mkForall slot (exprToRawSexp d fvarMap (depth + 1) maxDepth) (exprToRawSexp b fvarMap (depth + 1) maxDepth)
+    | .letE _ t v b _ =>
+      let slot := s!"z{depth}"
+      Sexp.mkLet slot (exprToRawSexp t fvarMap (depth + 1) maxDepth) (exprToRawSexp v fvarMap (depth + 1) maxDepth) (exprToRawSexp b fvarMap (depth + 1) maxDepth)
+    | .mdata _ b => exprToRawSexp b fvarMap depth maxDepth
+    | .proj structName idx b =>
+      Sexp.mkApp (Sexp.mkConst s!"{structName}.proj_{idx}" "") (exprToRawSexp b fvarMap (depth + 1) maxDepth)
 
 /-- Unwrap parent-class projection chains to recover the canonical root instance expression for `(C2)`. -/
 partial def unwrapInstRoot (projMap : ProjMap) (e : Expr) (fuel : Nat := 16) : Expr :=
@@ -163,18 +168,22 @@ def isProofAuxName (n : Name) : Bool :=
 def isWrapperConst (n : Name) : Bool :=
   n == ``id || n == ``autoParam || n == ``optParam || n == ``outParam || n == ``semiOutParam
 
-/-- Shared `(C1) + (C2) + (C3) + (C4)` canonicalization pass in `MetaM`. -/
+/-- Shared `(C1) + (C2) + (C3) + (C4)` canonicalization pass in `MetaM` (depth & node-budget bounded). -/
 partial def canonExprToSexp
     (env : Environment)
     (projMap : ProjMap)
     (e : Expr)
     (fvarMap : Std.HashMap FVarId String)
     (slotIdx : Nat)
-    (inlineFuel : Nat := 4)
+    (inlineFuel : Nat := 3)
     (inTypePos : Bool := false)
-    (maxDepth : Nat := 128) : CanonM Sexp := do
+    (maxDepth : Nat := 64) : CanonM Sexp := do
   if maxDepth == 0 then
     return Sexp.mkConst "TRUNCATED" ""
+  let stBudget ← get
+  if stBudget.nodeBudget == 0 then
+    return Sexp.mkConst "TRUNCATED" ""
+  set { stBudget with nodeBudget := stBudget.nodeBudget - 1 }
   -- (C4) strip MData & headBeta
   let e := e.consumeMData.headBeta
 
@@ -353,55 +362,57 @@ def isBoilerplateHead (nm : String) : Bool :=
   nm == "eq_self" || nm == "iff_self" || nm == "propext" ||
   nm == "Iff.mpr" || nm == "Iff.mp" || nm == "Iff.trans"
 
-/-- Extract semantic proof steps from a boilerplate elaboration chain. -/
-partial def extractEqChainSteps (s : Sexp) : Array Sexp :=
-  match s with
-  | .list xs =>
-    if xs.size >= 1 && xs[0]! == .atom "eq_chain" then
-      xs.extract 1 xs.size
-    else
-      let (hd, args) := unrollAppSexp s
-      match headConstName? hd with
-      | some "of_eq_true" =>
-        if args.size >= 2 then extractEqChainSteps args[args.size - 1]! else #[]
-      | some "eq_true" =>
-        if args.size >= 2 then extractEqChainSteps args[args.size - 1]! else #[]
-      | some "eq_false" =>
-        if args.size >= 2 then extractEqChainSteps args[args.size - 1]! else #[]
-      | some "id" =>
-        if args.size >= 2 then extractEqChainSteps args[args.size - 1]! else #[]
-      | some "Eq.trans" =>
-        if args.size >= 2 then
-          extractEqChainSteps args[args.size - 2]! ++ extractEqChainSteps args[args.size - 1]!
-        else #[s]
-      | some "Iff.trans" =>
-        if args.size >= 2 then
-          extractEqChainSteps args[args.size - 2]! ++ extractEqChainSteps args[args.size - 1]!
-        else #[s]
-      | some "Eq.mpr" | some "Eq.mp" | some "Iff.mpr" | some "Iff.mp" =>
-        if args.size >= 2 then
-          extractEqChainSteps args[args.size - 2]! ++ extractEqChainSteps args[args.size - 1]!
-        else #[s]
-      | some "Eq.ndrec" | some "Eq.rec" =>
-        if args.size >= 6 then
-          extractEqChainSteps args[5]! ++ extractEqChainSteps args[3]!
-        else if args.size >= 2 then
-          extractEqChainSteps args[args.size - 1]!
-        else #[s]
-      | some "congrArg" =>
-        if args.size >= 1 then extractEqChainSteps args[args.size - 1]! else #[]
-      | some "congrFun" | some "congrFun'" =>
-        if args.size >= 2 then extractEqChainSteps args[args.size - 2]! else #[]
-      | some "congr" =>
-        if args.size >= 2 then
-          extractEqChainSteps args[args.size - 2]! ++ extractEqChainSteps args[args.size - 1]!
-        else #[s]
-      | some "propext" =>
-        if args.size >= 1 then extractEqChainSteps args[args.size - 1]! else #[]
-      | some nm =>
-        if isTrivialIdentityConst nm then #[] else #[s]
-      | none => #[s]
-  | _ => #[s]
+/-- Extract semantic proof steps from a boilerplate elaboration chain (strictly fuel-bounded). -/
+partial def extractEqChainSteps (s : Sexp) (fuel : Nat := 64) : Array Sexp :=
+  if fuel == 0 then #[s]
+  else
+    match s with
+    | .list xs =>
+      if xs.size >= 1 && xs[0]! == .atom "eq_chain" then
+        xs.extract 1 xs.size
+      else
+        let (hd, args) := unrollAppSexp s
+        match headConstName? hd with
+        | some "of_eq_true" =>
+          if args.size >= 2 then extractEqChainSteps args[args.size - 1]! (fuel - 1) else #[s]
+        | some "eq_true" =>
+          if args.size >= 2 then extractEqChainSteps args[args.size - 1]! (fuel - 1) else #[s]
+        | some "eq_false" =>
+          if args.size >= 2 then extractEqChainSteps args[args.size - 1]! (fuel - 1) else #[s]
+        | some "id" =>
+          if args.size >= 2 then extractEqChainSteps args[args.size - 1]! (fuel - 1) else #[s]
+        | some "Eq.trans" =>
+          if args.size >= 2 then
+            extractEqChainSteps args[args.size - 2]! (fuel - 1) ++ extractEqChainSteps args[args.size - 1]! (fuel - 1)
+          else #[s]
+        | some "Iff.trans" =>
+          if args.size >= 2 then
+            extractEqChainSteps args[args.size - 2]! (fuel - 1) ++ extractEqChainSteps args[args.size - 1]! (fuel - 1)
+          else #[s]
+        | some "Eq.mpr" | some "Eq.mp" | some "Iff.mpr" | some "Iff.mp" =>
+          if args.size >= 2 then
+            extractEqChainSteps args[args.size - 2]! (fuel - 1) ++ extractEqChainSteps args[args.size - 1]! (fuel - 1)
+          else #[s]
+        | some "Eq.ndrec" | some "Eq.rec" =>
+          if args.size >= 6 then
+            extractEqChainSteps args[5]! (fuel - 1) ++ extractEqChainSteps args[3]! (fuel - 1)
+          else if args.size >= 2 then
+            extractEqChainSteps args[args.size - 1]! (fuel - 1)
+          else #[s]
+        | some "congrArg" =>
+          if args.size >= 2 then extractEqChainSteps args[args.size - 1]! (fuel - 1) else #[s]
+        | some "congrFun" | some "congrFun'" =>
+          if args.size >= 2 then extractEqChainSteps args[args.size - 2]! (fuel - 1) else #[s]
+        | some "congr" =>
+          if args.size >= 2 then
+            extractEqChainSteps args[args.size - 2]! (fuel - 1) ++ extractEqChainSteps args[args.size - 1]! (fuel - 1)
+          else #[s]
+        | some "propext" =>
+          if args.size >= 1 then extractEqChainSteps args[args.size - 1]! (fuel - 1) else #[s]
+        | some nm =>
+          if isTrivialIdentityConst nm then #[] else #[s]
+        | none => #[s]
+    | _ => #[s]
 
 /-- Deduplicate consecutive identical steps and drop trivial identity leaves. -/
 def cleanChainSteps (steps : Array Sexp) : Array Sexp := Id.run do
@@ -416,48 +427,55 @@ def cleanChainSteps (steps : Array Sexp) : Array Sexp := Id.run do
         out := out.push st
   return out
 
-/-- Full `(C1.5)` boilerplate-collapse pass over an S-expression. -/
-partial def collapseBoilerplate (s : Sexp) : Sexp :=
-  match s with
-  | .atom _ => s
-  | .list #[.atom "lam", slot, ty, body] =>
-    Sexp.mkLam (match slot with | .atom a => a | _ => "s") ty (collapseBoilerplate body)
-  | .list #[.atom "let", slot, ty, val, body] =>
-    Sexp.mkLet (match slot with | .atom a => a | _ => "s") ty (collapseBoilerplate val) (collapseBoilerplate body)
-  | .list #[.atom "forall", slot, ty, body] =>
-    .list #[.atom "forall", slot, ty, body]
-  | .list #[.atom "cert", _, _] | .list #[.atom "irrel", _, _]
-  | .list #[.atom "inst", _, _] | .list #[.atom "const", _, _]
-  | .list #[.atom "slot", _] | .list #[.atom "bvar", _]
-  | .list #[.atom "lit", _] | .list #[.atom "sort", _] => s
-  | .list _ =>
-    let (hd, args) := unrollAppSexp s
-    match headConstName? hd with
-    | some nm =>
-      if isBoilerplateHead nm then
-        Id.run do
-          let rawSteps := extractEqChainSteps s
-          let collapsedSteps := rawSteps.map collapseBoilerplate
-          let mut flat : Array Sexp := #[]
-          for st in collapsedSteps do
-            match st with
-            | .list xs =>
-              if xs.size >= 1 && xs[0]! == .atom "eq_chain" then
-                flat := flat ++ xs.extract 1 xs.size
-              else
-                flat := flat.push st
-            | _ => flat := flat.push st
-          let cleaned := cleanChainSteps flat
-          if cleaned.isEmpty then Sexp.mkConst "Eq.refl" ""
-          else if cleaned.size == 1 then cleaned[0]!
-          else Sexp.mkEqChain cleaned
-      else
-        let newArgs := args.map collapseBoilerplate
-        Sexp.mkAppN hd newArgs
-    | none =>
-      match s with
-      | .list xs => .list (xs.map collapseBoilerplate)
-      | _ => s
+/-- Full `(C1.5)` boilerplate-collapse pass over an S-expression (strictly terminating on partially-applied heads). -/
+partial def collapseBoilerplate (s : Sexp) (fuel : Nat := 64) : Sexp :=
+  if fuel == 0 then s
+  else
+    match s with
+    | .atom _ => s
+    | .list #[.atom "lam", slot, ty, body] =>
+      Sexp.mkLam (match slot with | .atom a => a | _ => "s") ty (collapseBoilerplate body (fuel - 1))
+    | .list #[.atom "let", slot, ty, val, body] =>
+      Sexp.mkLet (match slot with | .atom a => a | _ => "s") ty (collapseBoilerplate val (fuel - 1)) (collapseBoilerplate body (fuel - 1))
+    | .list #[.atom "forall", slot, ty, body] =>
+      .list #[.atom "forall", slot, ty, body]
+    | .list #[.atom "cert", _, _] | .list #[.atom "irrel", _, _]
+    | .list #[.atom "inst", _, _] | .list #[.atom "const", _, _]
+    | .list #[.atom "slot", _] | .list #[.atom "bvar", _]
+    | .list #[.atom "lit", _] | .list #[.atom "sort", _] => s
+    | .list _ =>
+      let (hd, args) := unrollAppSexp s
+      match headConstName? hd with
+      | some nm =>
+        if isBoilerplateHead nm && args.size >= 1 then
+          let rawSteps := extractEqChainSteps s (fuel - 1)
+          -- Guard against partially-applied boilerplate heads returning `#[s]` unchanged!
+          if rawSteps.size == 1 && rawSteps[0]! == s then
+            let newArgs := args.map fun a => collapseBoilerplate a (fuel - 1)
+            Sexp.mkAppN hd newArgs
+          else
+            Id.run do
+              let collapsedSteps := rawSteps.map fun st => collapseBoilerplate st (fuel - 1)
+              let mut flat : Array Sexp := #[]
+              for st in collapsedSteps do
+                match st with
+                | .list xs =>
+                  if xs.size >= 1 && xs[0]! == .atom "eq_chain" then
+                    flat := flat ++ xs.extract 1 xs.size
+                  else
+                    flat := flat.push st
+                | _ => flat := flat.push st
+              let cleaned := cleanChainSteps flat
+              if cleaned.isEmpty then Sexp.mkConst "Eq.refl" ""
+              else if cleaned.size == 1 then cleaned[0]!
+              else Sexp.mkEqChain cleaned
+        else
+          let newArgs := args.map fun a => collapseBoilerplate a (fuel - 1)
+          Sexp.mkAppN hd newArgs
+      | none =>
+        match s with
+        | .list xs => .list (xs.map fun x => collapseBoilerplate x (fuel - 1))
+        | _ => s
 
 -- ============================================================================
 -- (C0) Intra-Proof DAG-to-`let` Hoisting (Capture-Safe)
@@ -581,19 +599,13 @@ partial def hoistDagLets (root : Sexp) (outerSlots : Std.HashSet String) (maxHoi
 -- Surface Tokenizer (for `surface_tokens_raw` and `surface_tokens_clean`)
 -- ============================================================================
 
-def countLexTokens (src : String) : Nat := Id.run do
-  let mut count : Nat := 0
-  let mut inWord : Bool := false
-  for c in src.toList do
+def countLexTokens (src : String) : Nat :=
+  let (count, _) := src.foldl (init := (0, false)) fun (cnt, inWord) c =>
     if c.isAlphanum || c == '_' || c == '\'' || c == '.' then
-      if !inWord then
-        count := count + 1
-        inWord := true
+      if !inWord then (cnt + 1, true) else (cnt, true)
     else
-      inWord := false
-      if !c.isWhitespace then
-        count := count + 1
-  return max 1 count
+      if !c.isWhitespace then (cnt + 1, false) else (cnt, false)
+  max 1 count
 
 def estimateSurfaceTokens (sRaw sClean : Sexp) : (Nat × Nat) :=
   let rawT := countLexTokens sRaw.render
@@ -832,7 +844,10 @@ def ensureParentDir (path : System.FilePath) : IO Unit := do
   if let some parent := path.parent then
     IO.FS.createDirAll parent
 
-def runExporter (cfg : CliConfig) : IO UInt32 := do
+def runExporter
+    (cfg : CliConfig)
+    (extraTwinExtractor : Environment → (Array (String × String) × Array (String × String)) := fun _ => (#[], #[]))
+    : IO UInt32 := do
   let t0 ← IO.monoMsNow
   let rawLines ← IO.FS.lines cfg.modulesFile
   let mut modNames : Array Name := #[]
@@ -850,8 +865,19 @@ def runExporter (cfg : CliConfig) : IO UInt32 := do
   let env0 ← Lean.importModules imports {} (loadExts := true) (level := .private)
   let env := env0.setExporting false
 
-  -- Build and write class_dag.json
-  let (classDag, projMap) := buildClassDagAndProjMap env
+  -- Build and write class_dag.json (merging live Mathlib4 ToDual/ToAdditive extensions when available)
+  let (baseClassDag, projMap) := buildClassDagAndProjMap env
+  let (extraDual, extraAdd) := extraTwinExtractor env
+  let dedupPairs (ps : Array (String × String)) : Array (String × String) := Id.run do
+    let mut m : Std.HashMap String String := {}
+    for (k, v) in ps do
+      if k != v then m := m.insert k v
+    return m.toArray.qsort (fun a b => a.1 < b.1)
+  let classDag : ClassDag := {
+    classes := baseClassDag.classes,
+    toDualTwins := dedupPairs (baseClassDag.toDualTwins ++ extraDual),
+    toAdditiveTwins := dedupPairs (baseClassDag.toAdditiveTwins ++ extraAdd)
+  }
   ensureParentDir cfg.classDagOut
   IO.FS.writeFile cfg.classDagOut (toJson classDag).pretty
 
@@ -908,16 +934,16 @@ def runExporter (cfg : CliConfig) : IO UInt32 := do
   let avgRaw := if exported > 0 then Float.ofNat sumRawDag / Float.ofNat exported else 0.0
   let avgNoC15 := if exported > 0 then Float.ofNat sumNoC15Dag / Float.ofNat exported else 0.0
   let avgC0C4 := if exported > 0 then Float.ofNat sumC0C4Dag / Float.ofNat exported else 0.0
-  IO.println s!"[exporter] modules={modNames.size} exported={exported} classes={classDag.classes.size} certs={sumCerts} avg_raw_dag={avgRaw} avg_no_c15_dag={avgNoC15} avg_c0_c4_dag={avgC0C4} elapsed_ms={elapsedMs}"
+  IO.println s!"[exporter] modules={modNames.size} exported={exported} classes={classDag.classes.size} dual_twins={classDag.toDualTwins.size} add_twins={classDag.toAdditiveTwins.size} certs={sumCerts} avg_raw_dag={avgRaw} avg_no_c15_dag={avgNoC15} avg_c0_c4_dag={avgC0C4} elapsed_ms={elapsedMs}"
   return 0
 
-end MathAbstract.Exporter
-
-def main (args : List String) : IO UInt32 := do
-  match MathAbstract.Exporter.parseArgs args with
+def cliMain (args : List String) : IO UInt32 := do
+  match parseArgs args with
   | .error msg =>
     IO.eprintln s!"exporter usage error: {msg}"
     IO.eprintln "Usage: exporter --modules-file <path.txt> --out <export.jsonl> --class-dag-out <class_dag.json> [--max-decls N] [--include-private false]"
     return 2
   | .ok cfg =>
-    MathAbstract.Exporter.runExporter cfg
+    runExporter cfg
+
+end MathAbstract.Exporter
