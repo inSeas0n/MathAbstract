@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "MathAbstract",
   "description": "Autonomous Dual-Track Equational + Structural Mathematical Abstraction Engine for Lean 4.36.0 and Mathlib4 (Rust DTS-EGAU + Python FCA/MILP + Lean MetaM kernel verifier), synthesizing SetLike.DirectedSupClosed across 14 Mathlib4 families with a Mathlib4 PR-ready core module and honest Phase-1 Heyting.Hom falsification report.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "datePublished": "2026-12-09",
   "license": [
     "https://spdx.org/licenses/Apache-2.0",

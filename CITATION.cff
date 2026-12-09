@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use MathAbstract or the SetLike.DirectedSupClosed abstraction in your research, please cite it as below."
 title: "MathAbstract: Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 and Mathlib4"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-09"
 license: "Apache-2.0"
 repository-code: "https://github.com/inSeas0n/MathAbstract"
