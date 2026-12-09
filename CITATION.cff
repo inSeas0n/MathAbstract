@@ -14,7 +14,7 @@ identifiers:
     description: "Zenodo concept DOI representing all versions (latest release)"
 license: "Apache-2.0"
 repository-code: "https://github.com/inSeas0n/MathAbstract"
-url: "https://jordanendres.com"
+url: "https://jordanendres.com/systems#math-abstract"
 authors:
   - family-names: "Endres"
     given-names: "Jordan D."

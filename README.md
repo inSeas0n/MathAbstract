@@ -1,8 +1,36 @@
-# MathAbstract (`v1.0.0`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="MathAbstract (v1.0.1): Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 & Mathlib4" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025981.svg)](https://doi.org/10.5281/zenodo.25025981) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025982`](https://doi.org/10.5281/zenodo.25025982) *(Concept: [`10.5281/zenodo.25025981`](https://doi.org/10.5281/zenodo.25025981))*
+<p align="center">
+  <a href="https://github.com/inSeas0n/MathAbstract/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/inSeas0n/MathAbstract?style=flat-square&color=7472fe&label=Release" alt="Release v1.0.1"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025982"><img src="https://img.shields.io/badge/v1.0.1_DOI-10.5281%2Fzenodo.25025982-7472fe?style=flat-square" alt="v1.0.1 DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025981"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025981-5c6370?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://github.com/inSeas0n/MathAbstract/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/MathAbstract/verify.yml?branch=main&style=flat-square&label=CI" alt="MathAbstract CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache--2.0-3085ff?style=flat-square" alt="Code License: Apache-2.0"></a>
+  <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Reports_%26_Data-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
+  <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://jordanendres.com/systems#math-abstract"><img src="https://img.shields.io/badge/Synthesis_Hub-jordanendres.com-7472fe?style=flat-square" alt="Synthesis Hub"></a>
+  <a href="https://jordanendres.com/notes#mathabstract-phase1"><img src="https://img.shields.io/badge/Phase_1_Audit-HARD__KILL-fc413f?style=flat-square" alt="Phase-1 HARD_KILL Note"></a>
+</p>
+
+# MathAbstract (`v1.0.1`)
+
+**Version `v1.0.1` DOI:** [`10.5281/zenodo.25025982`](https://doi.org/10.5281/zenodo.25025982) *(Concept: [`10.5281/zenodo.25025981`](https://doi.org/10.5281/zenodo.25025981))* · **Showcase:** [jordanendres.com/systems#math-abstract](https://jordanendres.com/systems#math-abstract) · **Phase-1 Audit Note:** [jordanendres.com/notes#mathabstract-phase1](https://jordanendres.com/notes#mathabstract-phase1)
 
 > **Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 & Mathlib4 — combining Dependent-Telescope Slotted E-Graph Anti-Unification (`DTS-EGAU`), Formal Concept Analysis (Duquenne–Guigues), HiGHS MILP selection, and a Mathlib4 PR-ready `SetLike.DirectedSupClosed` core module.**
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dual-track-arch-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/dual-track-arch-light.svg">
+    <img alt="MathAbstract Dual-Track Architecture contrasting Phase-1 equational HARD_KILL with Phase-2 Track-1 FCA synthesis of SetLike.DirectedSupClosed across 14 Mathlib4 families" src="assets/dual-track-arch-light.svg" width="100%">
+  </picture>
+</p>
 
 ## Highlights & Honest Research Results
 
