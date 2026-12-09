@@ -1,0 +1,36 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "MathAbstract",
+  "description": "Autonomous Dual-Track Equational + Structural Mathematical Abstraction Engine for Lean 4.36.0 and Mathlib4 (Rust DTS-EGAU + Python FCA/MILP + Lean MetaM kernel verifier), synthesizing SetLike.DirectedSupClosed across 14 Mathlib4 families with a Mathlib4 PR-ready core module and honest Phase-1 Heyting.Hom falsification report.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-09",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/MathAbstract",
+  "url": "https://jordanendres.com",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "programmingLanguage": [
+    "Rust",
+    "Python",
+    "Lean 4"
+  ],
+  "keywords": [
+    "lean4",
+    "mathlib4",
+    "formal-concept-analysis",
+    "anti-unification",
+    "e-graphs",
+    "automated-theorem-proving"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "MathAbstract: Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 and Mathlib4",
+  "description": "Standalone kernel-verified Dual-Track Equational + Structural Abstraction Engine for Lean 4.36.0 and Mathlib4 combining a Rust Dependent-Telescope Slotted E-Graph Anti-Unification (DTS-EGAU) engine, Formal Concept Analysis (Duquenne-Guigues canonical implication basis), and HiGHS MILP selection. Documents both the Phase-2 autonomous synthesis of SetLike.DirectedSupClosed across 14 Mathlib4 subobject families (65 verified 1-line forwarding theorems, 45 missing Mathlib4 v4.36.0 theorems, plus a Mathlib4 PR-ready minimal module mathlib4_pr/DirectedSupClosed.lean) and the honest Phase-1 HARD_KILL falsification on Mathlib.Order.Heyting.Hom. Licensed under Apache-2.0 for Mathlib4 compatibility; experimental manifests and reports under CC0-1.0.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Endres, Jordan D."
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib4",
+    "Formal Concept Analysis",
+    "anti-unification",
+    "e-graphs",
+    "automated theorem proving",
+    "library refactoring",
+    "SetLike"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/MathAbstract",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
