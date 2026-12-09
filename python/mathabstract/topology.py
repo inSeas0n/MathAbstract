@@ -18,23 +18,15 @@ from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DAG_DB = Path(
-    os.environ.get(
-        "MATHLIB_DAG_SQLITE",
-        r"C:\Antigravity\Hippo\out\domains\math-formal-rag\mathlib_dag.sqlite",
-    )
+    os.environ.get("MATHLIB_DAG_SQLITE", str(REPO_ROOT / "artifacts" / "mathlib_dag.sqlite"))
 )
 DEFAULT_LEDGER_DB = Path(
-    os.environ.get(
-        "FORMALIZES_LEDGER_SQLITE",
-        r"C:\Antigravity\Hippo\out\formalizes_ledger.sqlite",
-    )
+    os.environ.get("FORMALIZES_LEDGER_SQLITE", str(REPO_ROOT / "artifacts" / "formalizes_ledger.sqlite"))
 )
 DEFAULT_CROSS_DB = Path(
-    os.environ.get(
-        "CROSS_SHELF_GRAPH_SQLITE",
-        r"C:\Antigravity\Hippo\out\cross_shelf_graph.sqlite",
-    )
+    os.environ.get("CROSS_SHELF_GRAPH_SQLITE", str(REPO_ROOT / "artifacts" / "cross_shelf_graph.sqlite"))
 )
 
 # Canonical 14 Verified Mathlib4 v4.36.0 Directed-Sup Subobject + ModelTheory.Substructure Families

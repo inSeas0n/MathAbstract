@@ -3,7 +3,7 @@
 - **Data Source:** `live_mathlib4_export` | **Manifest SHA-256:** `419a86761691ccbcb6335504ff7b2ed98a4e7adfcac1564cfcc9f09060885e13`
 - **Autonomously Discovered Families (`0` hardcoded discovery lists):** **`14`** (`FirstOrder.Language.Substructure, IntermediateField, NonUnitalStarSubalgebra, NonUnitalSubalgebra, NonUnitalSubring, NonUnitalSubsemiring, Subalgebra, Subfield, Subgroup, Submodule, Submonoid, Subring, Subsemigroup, Subsemiring`)
 - **FCA Duquenne-Guigues Basis:** `7` universal implications (`10` full); recovered 1-axiom diamond-free `Prop` mixin `SetLike.DirectedSupClosed`
-- **Generated Lean Artifact:** `C:\Antigravity\MathAbstract\artifacts\DirectedSupClosed_generated.lean`
+- **Generated Lean Artifact:** `lean_env/mathlib_scout/Generated/DirectedSupClosed.lean` (PR-ready core module: `mathlib4_pr/DirectedSupClosed.lean`)
   - Bridge `instance`s: **`14`** (including `FirstOrder.Language.Substructure`)
   - Universal theorems proved ONCE: **`8`**
   - Verified 1-line forwarding replacements: **`65`** (body tokens: `148` vs original `124958`)

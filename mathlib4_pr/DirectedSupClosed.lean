@@ -5,9 +5,10 @@ Authors: Jordan D. Endres
 -/
 module
 
-public import Mathlib.Basic.SetLike.Basic
-public import Mathlib.Order.CompleteLattice.Finset
-public import Mathlib.Order.Directed
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Order.CompleteLattice.Defs
+
+import Mathlib.Order.CompleteLattice.Finset
 
 /-!
 # Directed Suprema of `SetLike` Complete Lattices
@@ -137,16 +138,16 @@ theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → A) :
     ((⨆ i, S i : A) : Set B) = ⋃ s : Finset ι, ((⨆ i ∈ s, S i : A) : Set B) := by
   have hEq : (⨆ i, S i : A) = ⨆ s : Finset ι, ⨆ i ∈ s, S i := by
     apply le_antisymm
-    · refine iSup_le fun i => le_iSup_of_le {i} ?_
+    · refine iSup_le fun i ↦ le_iSup_of_le {i} ?_
       exact le_iSup_of_le i (le_iSup_of_le (Finset.mem_singleton_self i) le_rfl)
-    · exact iSup_le fun s => iSup₂_le fun i _ => le_iSup S i
-  have hDir : Directed (· ≤ ·) (fun s : Finset ι => ⨆ i ∈ s, S i) := by
+    · exact iSup_le fun s ↦ iSup₂_le fun i _ ↦ le_iSup S i
+  have hDir : Directed (· ≤ ·) (fun s : Finset ι ↦ ⨆ i ∈ s, S i) := by
     classical
     intro s t
     refine ⟨s ∪ t, ?_, ?_⟩
-    · exact iSup₂_le fun i hi =>
+    · exact iSup₂_le fun i hi ↦
         le_iSup_of_le i (le_iSup_of_le (Finset.mem_union_left t hi) le_rfl)
-    · exact iSup₂_le fun i hi =>
+    · exact iSup₂_le fun i hi ↦
         le_iSup_of_le i (le_iSup_of_le (Finset.mem_union_right s hi) le_rfl)
   rw [hEq, coe_iSup_of_directed hDir]
 

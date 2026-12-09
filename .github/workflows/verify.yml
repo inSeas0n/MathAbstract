@@ -5,19 +5,33 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
 
 jobs:
-  rust-and-python:
+  rust-lean-and-python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Check LF line endings and whitespace
         run: git diff --check
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build and test Rust DTS-EGAU engine
+      - name: Build release binary and test Rust DTS-EGAU engine
         working-directory: rust_engine
-        run: cargo test --release
-      - uses: astral-sh/setup-uv@v4
+        run: |
+          cargo build --release
+          cargo test --release
+      - name: Install Lean 4.36.0 via elan and build std_scout verifier
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          cd lean_env/std_scout && lake build
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
       - name: Sync Python environment
         run: uv sync --group dev
       - name: Lint Python with ruff

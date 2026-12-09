@@ -1,7 +1,0 @@
-Metadata-Version: 2.4
-Name: mathabstract
-Version: 0.1.0
-Summary: Autonomous Mathematical Abstraction Invention Engine (Lean 4.36.0 / Mathlib4)
-Requires-Python: >=3.11
-Requires-Dist: numpy>=1.26
-Requires-Dist: scipy>=1.13

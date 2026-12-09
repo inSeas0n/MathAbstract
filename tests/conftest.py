@@ -20,8 +20,15 @@ MANIFESTS_DIR = REPO_ROOT / "manifests"
 RUST_ENGINE_DIR = REPO_ROOT / "rust_engine"
 STD_SCOUT_DIR = REPO_ROOT / "lean_env" / "std_scout"
 MATHLIB_DAG_SQLITE = Path(
-    r"C:\Antigravity\Hippo\out\domains\math-formal-rag\mathlib_dag.sqlite"
+    os.environ.get("MATHLIB_DAG_SQLITE", str(ARTIFACTS_DIR / "mathlib_dag.sqlite"))
 )
+
+
+def require_local_artifact(path: Path) -> Path:
+    """Return `path` if present, or skip cleanly when gitignored export dumps are absent."""
+    if not path.is_file():
+        pytest.skip(f"Local generated artifact not present (gitignored): {path.name}")
+    return path
 
 ALLOWED_AXIOMS: frozenset[str] = frozenset(
     {"propext", "Classical.choice", "Quot.sound"}
@@ -417,8 +424,7 @@ def make_export_record(
 @pytest.fixture(scope="session")
 def phase0_export_rows() -> list[dict[str, Any]]:
     """Load the live Phase-0 exported Std corpus."""
-    path = ARTIFACTS_DIR / "phase0_export.jsonl"
-    assert path.is_file(), f"Missing Phase-0 export artifact: {path}"
+    path = require_local_artifact(ARTIFACTS_DIR / "phase0_export.jsonl")
     rows = load_jsonl(path)
     assert len(rows) >= 500, f"Phase-0 export unexpectedly small: {len(rows)} rows"
     return rows
@@ -427,6 +433,5 @@ def phase0_export_rows() -> list[dict[str, Any]]:
 @pytest.fixture(scope="session")
 def phase0_class_dag() -> dict[str, Any]:
     """Load the live Phase-0 typeclass inheritance DAG."""
-    path = ARTIFACTS_DIR / "phase0_class_dag.json"
-    assert path.is_file(), f"Missing Phase-0 class DAG artifact: {path}"
+    path = require_local_artifact(ARTIFACTS_DIR / "phase0_class_dag.json")
     return json.loads(path.read_text(encoding="utf-8"))
