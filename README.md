@@ -1,5 +1,7 @@
 # MathAbstract (`v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025981.svg)](https://doi.org/10.5281/zenodo.25025981) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025982`](https://doi.org/10.5281/zenodo.25025982) *(Concept: [`10.5281/zenodo.25025981`](https://doi.org/10.5281/zenodo.25025981))*
+
 > **Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 & Mathlib4 — combining Dependent-Telescope Slotted E-Graph Anti-Unification (`DTS-EGAU`), Formal Concept Analysis (Duquenne–Guigues), HiGHS MILP selection, and a Mathlib4 PR-ready `SetLike.DirectedSupClosed` core module.**
 
 ## Highlights & Honest Research Results
