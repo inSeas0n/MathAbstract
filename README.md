@@ -8,7 +8,8 @@
 
 <p align="center">
   <a href="https://github.com/inSeas0n/MathAbstract/releases/tag/v2.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/MathAbstract?style=flat-square&color=7472fe&label=Release" alt="Release v2.0.0"></a>
-  <a href="https://doi.org/10.5281/zenodo.25025981"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025981-7472fe?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25062816"><img src="https://img.shields.io/badge/v2.0.0_DOI-10.5281%2Fzenodo.25062816-7472fe?style=flat-square" alt="v2.0.0 DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025981"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025981-5c6370?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/MathAbstract/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/MathAbstract/verify.yml?branch=main&style=flat-square&label=CI" alt="MathAbstract CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache--2.0-3085ff?style=flat-square" alt="Code License: Apache-2.0"></a>
   <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Reports_%26_Data-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
@@ -19,7 +20,7 @@
 
 # MathAbstract (`v2.0.0`)
 
-**Concept DOI (all versions):** [`10.5281/zenodo.25025981`](https://doi.org/10.5281/zenodo.25025981) *(prior `v1.0.1`: [`10.5281/zenodo.25025982`](https://doi.org/10.5281/zenodo.25025982))* · **Showcase:** [jordanendres.com/systems#math-abstract](https://jordanendres.com/systems#math-abstract) · **Phase-1 Audit Note:** [jordanendres.com/notes#mathabstract-phase1](https://jordanendres.com/notes#mathabstract-phase1)
+**Version `v2.0.0` DOI:** [`10.5281/zenodo.25062816`](https://doi.org/10.5281/zenodo.25062816) *(Concept: [`10.5281/zenodo.25025981`](https://doi.org/10.5281/zenodo.25025981); prior `v1.0.1`: [`10.5281/zenodo.25025982`](https://doi.org/10.5281/zenodo.25025982))* · **Showcase:** [jordanendres.com/systems#math-abstract](https://jordanendres.com/systems#math-abstract) · **Phase-1 Audit Note:** [jordanendres.com/notes#mathabstract-phase1](https://jordanendres.com/notes#mathabstract-phase1)
 
 > **Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 & Mathlib4 — combining Dependent-Telescope Slotted E-Graph Anti-Unification (`DTS-EGAU`), Track-1 Formal Concept Analysis (Duquenne–Guigues), HiGHS MILP selection, a complete 11-module Mathlib4 PR-ready `SetLike.DirectedSupClosed` stack (`34` families, `30` new `IsCompactlyGenerated` instances), and Track-1 FCA next-cluster modules (`InfClosed`, `MapComap`, Galois-insertion-free Birkhoff–Frink, Universal Noetherian/ACC, and `2×2` sharpness).**
 
