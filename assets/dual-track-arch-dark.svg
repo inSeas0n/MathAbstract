@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="ma-arch-dark-t ma-arch-dark-d">
   <title id="ma-arch-dark-t">MathAbstract Dual-Track Synthesis Architecture</title>
-  <desc id="ma-arch-dark-d">Contrasts Phase-1 equational DTS-EGAU HARD_KILL falsification against Phase-2 Track-1 FCA synthesis of SetLike.DirectedSupClosed across 14 Mathlib4 families.</desc>
+  <desc id="ma-arch-dark-d">Contrasts Phase-1 equational DTS-EGAU HARD_KILL falsification against Phase-2 Track-1 FCA synthesis of DirectedSupClosed, InfClosed, MapComap, and Birkhoff-Frink across 34 Mathlib4 families.</desc>
   <defs>
     <linearGradient id="ma-arch-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4C96FF"/>
@@ -77,13 +77,13 @@
     <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">Archived honestly (phase1_report)</text>
   </g>
   <rect x="28" y="180" width="1144" height="160" rx="14" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
-  <text x="44" y="201" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#6FE8B0">PHASE 2 · STRUCTURAL CONCEPT SYNTHESIS BREAKTHROUGH (14 UNIFIED MATHLIB4 FAMILIES)</text>
+  <text x="44" y="201" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#6FE8B0">PHASE 2 · STRUCTURAL CONCEPT SYNTHESIS BREAKTHROUGH (34 UNIFIED MATHLIB4 FAMILIES · 9 DOMAINS)</text>
   <g transform="translate(44.0,210.0)">
     <rect x="0" y="0" width="254.0" height="64.0" rx="11" fill="#141619" stroke="#424087" stroke-width="1.2"/>
     <rect x="0" y="0" width="254.0" height="3.5" rx="2" fill="#8D8BFF"/>
     <text x="12" y="22" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F2F5">Cold Topology Oracle</text>
-    <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#BCB9FF">Live Mathlib4 v4.36.0</text>
-    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">Zero hardcoded discovery lists</text>
+    <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#BCB9FF">13,242 Mathlib4 Decls</text>
+    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">44 SetLike families · zero lists</text>
   </g>
   <g>
     <line x1="302.0" y1="242.0" x2="324.0" y2="242.0" stroke="#1CD173" stroke-width="2" stroke-linecap="round"/>
@@ -94,7 +94,7 @@
     <rect x="0" y="0" width="254.0" height="3.5" rx="2" fill="#4C96FF"/>
     <text x="12" y="22" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F2F5">Track-1 FCA + HiGHS</text>
     <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#8EBCFF">Duquenne–Guigues Basis</text>
-    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">7-implication closure · 14 families</text>
+    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">DirectedSup + InfClosed + MapComap</text>
   </g>
   <g>
     <line x1="588.0" y1="242.0" x2="610.0" y2="242.0" stroke="#1CD173" stroke-width="2" stroke-linecap="round"/>
@@ -103,9 +103,9 @@
   <g transform="translate(616.0,210.0)">
     <rect x="0" y="0" width="254.0" height="64.0" rx="11" fill="#141619" stroke="#424087" stroke-width="1.2"/>
     <rect x="0" y="0" width="254.0" height="3.5" rx="2" fill="#8D8BFF"/>
-    <text x="12" y="22" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F2F5">1-Axiom Prop Mixin</text>
-    <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#BCB9FF">SetLike.DirectedSupClosed</text>
-    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">Diamond-free by proof irrelevance</text>
+    <text x="12" y="22" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F2F5">Orthogonal Prop Mixins</text>
+    <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#BCB9FF">Birkhoff–Frink + ACC</text>
+    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">2×2 sharpness · +0 imports</text>
   </g>
   <g>
     <line x1="874.0" y1="242.0" x2="896.0" y2="242.0" stroke="#1CD173" stroke-width="2" stroke-linecap="round"/>
@@ -114,11 +114,11 @@
   <g transform="translate(902.0,210.0)">
     <rect x="0" y="0" width="254.0" height="64.0" rx="11" fill="#141619" stroke="#245E46" stroke-width="1.2"/>
     <rect x="0" y="0" width="254.0" height="3.5" rx="2" fill="#1CD173"/>
-    <text x="12" y="22" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F2F5">Mathlib4 PR-Ready</text>
-    <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6FE8B0">65 1-line · 45 T_new · 0 warn</text>
-    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">15/15 Batteries linters · 0 sorry</text>
+    <text x="12" y="22" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F0F2F5">14 PR-Ready Modules</text>
+    <text x="12" y="39" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6FE8B0">423 Thms · +30 CG Inst</text>
+    <text x="12" y="55" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#8F97A6">0 Batteries #lint · 0 sorry</text>
   </g>
   <rect x="44" y="284" width="1112" height="44" rx="9" fill="#112920" stroke="#245E46" stroke-width="0.9"/>
-  <text x="600" y="302" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6FE8B0">14 Unified Families:  Subsemigroup · Submonoid · Subgroup · Subsemiring · Subring · NonUnitalSubsemiring · NonUnitalSubring</text>
-  <text x="600" y="319" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6FE8B0">Submodule · Subalgebra · NonUnitalSubalgebra · NonUnitalStarSubalgebra · Subfield · IntermediateField · FirstOrder.Language.Substructure</text>
+  <text x="600" y="302" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6FE8B0">34 Families (9 Domains):  Groups &amp; Actions (10) · Rings &amp; Ideals (6) · Modules, Algebras, Star &amp; Lie (7) · Fields (2)</text>
+  <text x="600" y="319" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6FE8B0">First-Order Logic · Affine/Convex/Projective Geometry · Sublattice &amp; Order.Ideal · Topology (2×2 Sharpness: Closeds/Opens/UpperSet)</text>
 </svg>

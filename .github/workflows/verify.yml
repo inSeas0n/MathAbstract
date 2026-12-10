@@ -38,17 +38,5 @@ jobs:
         run: uv run ruff check python/ tests/
       - name: Run Python adversarial gate tests
         run: uv run pytest tests/ -q
-      - name: Check Mathlib4 PR-ready file style constraints
-        run: |
-          python3 - <<'EOF'
-          from pathlib import Path
-          p = Path("mathlib4_pr/DirectedSupClosed.lean")
-          lines = p.read_text(encoding="utf-8").splitlines()
-          long_lines = [(i + 1, len(l)) for i, l in enumerate(lines) if len(l) > 100]
-          assert not long_lines, f"Lines exceeding 100 chars: {long_lines}"
-          bad = [i + 1 for i, l in enumerate(lines) if l.lstrip().startswith(("#eval", "#print", "#check"))]
-          assert not bad, f"Hash commands found on lines: {bad}"
-          assert "outParam" not in "\n".join(lines), "Redundant outParam found!"
-          assert "sorry" not in "\n".join(lines), "sorry found!"
-          print(f"Verified {p}: {len(lines)} lines, max_len={max(len(l) for l in lines)}, 0 hash cmds, 0 outParam.")
-          EOF
+      - name: Check Mathlib4 PR-ready stack style & hygiene constraints (all 11 modules)
+        run: uv run python -m mathabstract.pr_packager --audit

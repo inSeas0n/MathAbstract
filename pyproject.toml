@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathabstract"
-version = "0.1.0"
+version = "2.0.0"
 description = "Autonomous Mathematical Abstraction Invention Engine (Lean 4.36.0 / Mathlib4)"
 requires-python = ">=3.11"
 dependencies = [

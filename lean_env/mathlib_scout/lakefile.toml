@@ -10,6 +10,14 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 name = "MathAbstract"
 srcDir = "../std_scout"
 
+[[lean_lib]]
+name = "DirectedSupClosed"
+srcDir = "../../mathlib4_pr"
+
+[[lean_lib]]
+name = "SetLikeNext"
+srcDir = "../../mathlib4_pr_next"
+
 [[lean_exe]]
 name = "exporter"
 root = "MathlibExporter"
