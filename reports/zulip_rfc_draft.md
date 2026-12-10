@@ -5,7 +5,7 @@
 ---
 
 **Stream:** `#mathlib4`
-**Topic:** `RFC: SetLike.DirectedSupClosed (Prop mixin + IsCompactlyGenerated across 30+ subobject types)`
+**Topic:** `RFC: SetLike.DirectedSupClosed & IsCompactlyGenerated`
 
 Hi everyone,
 
