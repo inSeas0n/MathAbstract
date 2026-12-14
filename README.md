@@ -97,6 +97,8 @@ lake env lean -D warningAsError=true -D autoImplicit=false ../../mathlib4_pr_nex
 
 *AI Assistance Disclosure:* This work made use of **Gemini 4 Neon xHigh** AI assistance for Rust/Python/Lean tooling engineering and refactoring. All mathematical statements, formal kernel checks (`lake env lean`), Rust/Python test suites, and phase-gate evaluations were independently verified by the author. Note: Any upstream Mathlib4 Zulip RFC or GitHub PR discussion must be authored strictly by hand in compliance with the Mathlib4 community AI policy.
 
+*Affiliation Disclaimer:* This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+
 ## Licensing
 
 - **Software, Rust/Python engine, and Lean 4 code** (`mathlib4_pr/`, `mathlib4_pr_next/`, `rust_engine/`, `python/`, `lean_env/`, `tests/`): **Apache-2.0** (Mathlib4-compatible) — see [LICENSE](LICENSE).
