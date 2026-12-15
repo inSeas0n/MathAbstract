@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="ma-hero-light-t ma-hero-light-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="ma-hero-light-t ma-hero-light-d">
   <title id="ma-hero-light-t">MathAbstract</title>
   <desc id="ma-hero-light-d">Dual-Track Abstraction Engine — 11-Module DirectedSupClosed Stack + SetLikeNext (InfClosed · MapComap · Birkhoff–Frink)</desc>
   <defs>
@@ -12,7 +12,7 @@
       <stop offset="100%" stop-color="#3CC5E9"/>
     </linearGradient>
     <clipPath id="ma-hero-light-card-clip">
-      <rect x="8" y="8" width="1184" height="224" rx="18"/>
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
     </clipPath>
     <radialGradient id="ma-hero-light-glow" cx="50%" cy="0%" r="72%">
       <stop offset="0%" stop-color="#7472FE" stop-opacity="0.11"/>
@@ -25,72 +25,65 @@
       <stop offset="100%" stop-color="#080812"/>
     </radialGradient>
   </defs>
-  <rect x="8" y="8" width="1184" height="224" rx="18" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
   <g clip-path="url(#ma-hero-light-card-clip)">
-    <rect x="8" y="8" width="1184" height="224" fill="url(#ma-hero-light-glow)"/>
-    <rect x="8" y="8" width="1184" height="4" fill="url(#ma-hero-light-crown)"/>
+    <rect x="8" y="8" width="884" height="402" fill="url(#ma-hero-light-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#ma-hero-light-crown)"/>
   </g>
   <g>
-    <circle cx="104.0" cy="122.0" r="68.0" fill="url(#ma-hero-light-emb-bg)" stroke="#424087" stroke-width="2.5"/>
-    <line x1="104.0" y1="85.3" x2="74.1" y2="117.9" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
-    <line x1="104.0" y1="85.3" x2="104.0" y2="120.6" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
-    <line x1="104.0" y1="85.3" x2="133.9" y2="117.9" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
-    <line x1="74.1" y1="117.9" x2="70.0" y2="151.9" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
-    <line x1="74.1" y1="117.9" x2="91.8" y2="156.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
-    <line x1="104.0" y1="120.6" x2="91.8" y2="156.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
-    <line x1="104.0" y1="120.6" x2="116.2" y2="156.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
-    <line x1="133.9" y1="117.9" x2="116.2" y2="156.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
-    <line x1="133.9" y1="117.9" x2="138.0" y2="151.9" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
-    <circle cx="104.0" cy="85.3" r="13" fill="#1CD173" fill-opacity="0.22"/>
-    <circle cx="104.0" cy="85.3" r="7.5" fill="#1CD173" stroke="#FFFFFF" stroke-width="2"/>
-    <circle cx="74.1" cy="117.9" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
-    <circle cx="104.0" cy="120.6" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
-    <circle cx="133.9" cy="117.9" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
-    <circle cx="70.0" cy="151.9" r="4.5" fill="#4C96FF"/>
-    <circle cx="91.8" cy="156.0" r="4.5" fill="#4C96FF"/>
-    <circle cx="116.2" cy="156.0" r="4.5" fill="#4C96FF"/>
-    <circle cx="138.0" cy="151.9" r="4.5" fill="#4C96FF"/>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#ma-hero-light-emb-bg)" stroke="#424087" stroke-width="2.5"/>
+    <line x1="104.0" y1="76.4" x2="75.0" y2="108.0" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
+    <line x1="104.0" y1="76.4" x2="104.0" y2="110.7" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
+    <line x1="104.0" y1="76.4" x2="133.0" y2="108.0" stroke="#BCB9FF" stroke-width="2" opacity="0.82"/>
+    <line x1="75.0" y1="108.0" x2="71.0" y2="141.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="75.0" y1="108.0" x2="92.1" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="104.0" y1="110.7" x2="92.1" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="104.0" y1="110.7" x2="115.9" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="133.0" y1="108.0" x2="115.9" y2="145.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <line x1="133.0" y1="108.0" x2="137.0" y2="141.0" stroke="#759BFE" stroke-width="1.5" opacity="0.65"/>
+    <circle cx="104.0" cy="76.4" r="13" fill="#1CD173" fill-opacity="0.22"/>
+    <circle cx="104.0" cy="76.4" r="7.5" fill="#1CD173" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="75.0" cy="108.0" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
+    <circle cx="104.0" cy="110.7" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
+    <circle cx="133.0" cy="108.0" r="6" fill="#8D8BFF" stroke="#E0E0FF" stroke-width="1.5"/>
+    <circle cx="71.0" cy="141.0" r="4.5" fill="#4C96FF"/>
+    <circle cx="92.1" cy="145.0" r="4.5" fill="#4C96FF"/>
+    <circle cx="115.9" cy="145.0" r="4.5" fill="#4C96FF"/>
+    <circle cx="137.0" cy="141.0" r="4.5" fill="#4C96FF"/>
   </g>
-  <g transform="translate(214.0,42.0)">
-    <path d="M 0 -6.5 A 6.5 6.5 0 0 1 6.5 0" fill="none" stroke="#4285F4" stroke-width="2.7"/>
-    <path d="M 6.5 0 A 6.5 6.5 0 0 1 0 6.5" fill="none" stroke="#EA4335" stroke-width="2.7"/>
-    <path d="M 0 6.5 A 6.5 6.5 0 0 1 -6.5 0" fill="none" stroke="#FBBC04" stroke-width="2.7"/>
-    <path d="M -6.5 0 A 6.5 6.5 0 0 1 0 -6.5" fill="none" stroke="#34A853" stroke-width="2.7"/>
-    <circle cx="0" cy="0" r="3.0" fill="#FFFFFF"/>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#FFFFFF"/>
   </g>
-  <text x="230" y="46.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.95" fill="#4D48D6">AUTONOMOUS CONCEPT SYNTHESIS · LEAN 4.36.0 &amp; MATHLIB4 · v2.0.0</text>
-  <text x="204" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5" fill="#181A1D">MathAbstract</text>
-  <text x="204" y="116" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#3B4048">Dual-Track Abstraction Engine — 11-Module DirectedSupClosed Stack + SetLikeNext (InfClosed · MapComap · Birkhoff–Frink)</text>
-  <g transform="translate(204.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#7472FE" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#7472FE"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">34 Mathlib4 Families</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#4D48D6">+30 IsCompactlyGenerated (3→33)</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#C7C6FF" stroke-width="0.6" opacity="0.55"/>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.6" font-weight="700" letter-spacing="0.35" fill="#4D48D6">AUTONOMOUS CONCEPT SYNTHESIS · LEAN 4.36.0 &amp; MATHLIB4 · v2.0.0</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="38.0" font-weight="800" letter-spacing="-0.6" fill="#181A1D">MathAbstract</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16.0" font-weight="500" fill="#3B4048">Dual-Track Abstraction Engine — 11-Module DirectedSupClosed Stack</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16.0" font-weight="500" fill="#3B4048">SetLikeNext (InfClosed · MapComap · Birkhoff–Frink)</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#C7C6FF" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#7472FE"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="800" fill="#181A1D">34 Mathlib4 Families</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#4D48D6">+30 IsCompactlyGenerated (3→33)</text>
   </g>
-  <g transform="translate(450.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#3085FF" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#3085FF"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">423 Kernel Theorems</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#1557C9">14 PR-ready modules · +0 imports</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#B8D4FF" stroke-width="0.6" opacity="0.55"/>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#B8D4FF" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#3085FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">423 Kernel Theorems</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#1557C9">14 PR-ready modules · +0 imports</text>
   </g>
-  <g transform="translate(696.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#01AD57" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#01AD57"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">InfClosed + MapComap</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#0A7740">Moore closure · 2×2 sharpness</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#9CE3C8" stroke-width="0.6" opacity="0.55"/>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#9CE3C8" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#01AD57"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="800" fill="#181A1D">InfClosed + MapComap</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#0A7740">Moore closure · 2×2 sharpness</text>
   </g>
-  <g transform="translate(942.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#FC413F" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#FC413F"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">0 Batteries #lint</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#C21F36">v4.37 packager · Phase-1 HARD_KILL</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#FFBCCB" stroke-width="0.6" opacity="0.55"/>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#F3F5F8" stroke="#FFBCCB" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#FC413F"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#181A1D">0 Batteries #lint</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#C21F36">v4.37 packager · Phase-1 HARD_KILL</text>
   </g>
 </svg>
