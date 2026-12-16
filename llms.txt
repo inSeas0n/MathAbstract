@@ -1,0 +1,27 @@
+# MathAbstract (v2.0.0) — Machine Discovery Card (llms.txt)
+# Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
+# Repo: https://github.com/inSeas0n/MathAbstract | Showcase: https://jordanendres.com/systems#math-abstract
+# Version DOI: https://doi.org/10.5281/zenodo.25062816 | Concept DOI: https://doi.org/10.5281/zenodo.25025981
+# Pillar: Pillar III (Formal Synthesis & Local-First Tooling) | Licenses: Apache-2.0, CC0-1.0
+# Epistemic Tiers: LEAN_KERNEL, MATHLIB4, EMPIRICAL_SYNTHESIS
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Summary
+- Pitch: Autonomous abstraction invention for Lean 4 / Mathlib4 unifying 34 subobject families
+- Verified Headline: 423 Lean thms · 34 Mathlib4 families · +30 CG
+- External Status: 11-module DirectedSupClosed PR stack + SetLikeNext (423 thms, 0 #lint)
+
+## Commands
+- Primary Verify: `cargo test --release && uv run pytest tests/ -q && uv run python -m mathabstract.pr_packager --audit`
+- Lean Kernel Check (leanprover/lean4:v4.36.0): `cd lean && lake build`
+
+## Key Paths
+- `src/`
+- `lean/`
+- `tests/`
+- `mathabstract/`
+
+## Constellation Links
+- Fleet Router: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms.txt
+- Fleet Graph JSON: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/catalog.json
+- Related Repos: https://github.com/inSeas0n/dred-egglog, https://github.com/inSeas0n/Engram, https://github.com/inSeas0n/lattice-covering-records
