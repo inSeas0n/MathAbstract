@@ -1,0 +1,64 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "Generated.DirectedSupClosed",
+  "theorem_names": [
+    "SetLike.DirectedSupClosed.of_coe_iSup",
+    "SetLike.DirectedSupClosed.of_mem_sSup",
+    "SetLike.DirectedSupClosed.coe_sSup_of_directedOn",
+    "SetLike.DirectedSupClosed.mem_sSup_of_directedOn",
+    "SetLike.DirectedSupClosed.coe_iSup_of_directed",
+    "SetLike.DirectedSupClosed.mem_iSup_of_directed",
+    "SetLike.DirectedSupClosed.coe_iSup_of_chain",
+    "SetLike.DirectedSupClosed.mem_iSup_of_chain",
+    "SetLike.DirectedSupClosed.coe_iSup_eq_iUnion_finset_coe_biSup",
+    "SetLike.DirectedSupClosed.isMulCommutative_iSup",
+    "MathAbstract.Forwarding.Subsemigroup_coe_iSup_of_directed_fwd",
+    "MathAbstract.Forwarding.Submonoid_isMulCommutative_iSup_fwd",
+    "MathAbstract.Forwarding.Subgroup_coe_iSup_eq_iUnion_finset_coe_biSup_fwd",
+    "MathAbstract.Forwarding.Subsemiring_coe_sSup_of_directedOn_fwd",
+    "MathAbstract.Forwarding.Subring_isMulCommutative_iSup_fwd",
+    "MathAbstract.Forwarding.Submodule_coe_iSup_of_chain_fwd",
+    "MathAbstract.Transferred.FirstOrder_Substructure_coe_iSup_of_directed",
+    "MathAbstract.Transferred.FirstOrder_Substructure_coe_iSup_eq_iUnion_finset_coe_biSup",
+    "MathAbstract.Transferred.IntermediateField_mem_iSup_of_directed",
+    "MathAbstract.Transferred.IntermediateField_isMulCommutative_iSup",
+    "MathAbstract.Transferred.NonUnitalStarSubalgebra_coe_iSup_of_chain",
+    "MathAbstract.Transferred.NonUnitalSubalgebra_mem_sSup_of_directedOn",
+    "MathAbstract.Transferred.NonUnitalSubring_coe_iSup_of_chain",
+    "MathAbstract.Transferred.NonUnitalSubsemiring_mem_iSup_of_chain",
+    "MathAbstract.Transferred.Subalgebra_mem_iSup_of_chain",
+    "MathAbstract.Transferred.Subfield_isMulCommutative_iSup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "lake_dir": "lean_env/mathlib_scout",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "lean_env/mathlib_scout/Challenge.lean",
+  "comparator_hash": "1516e4f2554c8338cbc8ea1d8329cba9c5c98d8ffbf2fdaf81c25e166beefbdf",
+  "file_sha256": {
+    "lean_env/mathlib_scout/Challenge.lean": "3aa4ece37484411835e211a97d48825722c49144cde1f74d59749dd9c5b76c0f",
+    "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean": "2b14a1da89d6d4075c4769fe7f0711e732b96ea4d8c01d9772d64e7f062c1272",
+    "lean_env/mathlib_scout/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean_env/mathlib_scout/lakefile.toml": "e2c6f59f700303d750c70490b2d40dc3ba1f9f36138a6ff5de9dc022a2cece8a",
+    "lean_env/mathlib_scout/lake-manifest.json": "2998dccff63a9dab2504c1b53ccb53b5026fe79f0dbb548b2b1ea46105c49081"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "lean-kernel-challenge"
+    ],
+    "kernels_skipped": [
+      "ndjson-replay:mathlib_closure_skipped",
+      "standalone-mathlib4-pr-staging:skipped"
+    ],
+    "paranoid_theorems_checked": 26,
+    "note": "Mathlib4 v4.36.0 verification: lean_env/mathlib_scout/Challenge.lean restates and axiom-pins 26 curated headline theorems from Generated.DirectedSupClosed (1 zero-axiom, 2 [propext, Quot.sound], 23 [propext, Classical.choice, Quot.sound]; 0 sorryAx, 0 native_decide, 0 custom axioms). Mathlib4 transitive closure exceeds NDJSON replay bounds so NDJSON external replay is skipped and lean-kernel-challenge verifies Challenge.lean under -D warningAsError=true -D warn.sorry=true.",
+    "verify_command": "agy-verify publish-audit --repo MathAbstract --paranoid --palomar-ready --pretty",
+    "paranoid_checked_files": 1
+  }
+}

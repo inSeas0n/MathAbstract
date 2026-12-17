@@ -1,0 +1,355 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "MathAbstract: Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 and Mathlib4"
+  description: >-
+    Lean 4 (v4.36.0) and Mathlib4 formalization and autonomous dual-track abstraction invention
+    engine pairing Track-1 Duquenne-Guigues Formal Concept Analysis (FCA) over 13,242 live
+    Mathlib4 declarations with Track-2 Rust Dependent-Telescope Slotted E-Graph Anti-Unification
+    (DTS-EGAU) and HiGHS MILP selection. In lean_env/mathlib_scout/, Generated/DirectedSupClosed.lean
+    provides 120 compiled kernel-checked theorems establishing the Prop-valued diamond-free mixin
+    SetLike.DirectedSupClosed across 14 concrete Mathlib4 subobject families (10 universal API and
+    constructor theorems, 65 verified 1-line forwarding replacements, and 45 autonomously
+    synthesized missing Mathlib4 theorems T_new), audited via minimal-import
+    lean_env/mathlib_scout/Challenge.lean (26 curated headline theorems restated with full types
+    and exact #guard_msgs axiom pins strictly <= {propext, Classical.choice, Quot.sound}).
+    The companion upstream-ready 11-module DirectedSupClosed PR stack (mathlib4_pr/, 323 theorems,
+    34 families across 9 domains, +30 new IsCompactlyGenerated instances expanding Mathlib4 from
+    3 to 33, +0 transitive imports, 0 Batteries #lint issues) and 3-module SetLikeNext suite
+    (mathlib4_pr_next/: InfClosed + Moore Closure, zero-typeclass MapComap, GI-free Birkhoff-Frink,
+    Universal Algebraic Noetherian/ACC, and complete 2x2 sharpness separation; 100 theorems)
+    are paired with an honest Phase-1 HARD_KILL equational falsification on Mathlib.Order.Heyting.Hom.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "Apache-2.0 AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "math.LO"
+    - "math.RA"
+    - "math.GR"
+  msc2020:
+    - "68V15"
+    - "06B10"
+    - "08A30"
+    - "06A15"
+
+sources:
+  - title: "MathAbstract: Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean 4.36.0 and Mathlib4"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25062816"
+    type: "article"
+    location: "v2.0.0 Monograph & Lean 4.36.0 Synthesis Artifact (paper/main.tex)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Version v2.0.0 DOI: https://doi.org/10.5281/zenodo.25062816 (2026-12-10); Concept DOI: https://doi.org/10.5281/zenodo.25025981 (prior v1.0.1: https://doi.org/10.5281/zenodo.25025982); author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "Pinned Mathlib4 v4.36.0 commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 in lean_env/mathlib_scout/lakefile.toml."
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent Mathlib4 subobject abstraction synthesis and formalization.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Mathlib4 v4.36.0 Lake build, #guard_msgs exact axiom pinning, isolated T2-HN1 custom-axiom pollution rejection, Rust cargo test, Python pytest/ruff/pr_packager audit, and agy-verify --paranoid --palomar-ready"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, abstraction architecture, formalization scripts, and verification gates
+    were directed and reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance
+    from Gemini 4 Neon xHigh; all Lean 4.36.0 theorems, #guard_msgs axiom pins, Batteries #lint
+    checks, Rust unit tests, and Python adversarial tests were independently machine-checked.
+    Any upstream Mathlib4 Zulip RFC or GitHub PR discussion is authored strictly by hand per the
+    Mathlib4 community AI policy. Independent research by Jordan D. Endres; not affiliated with,
+    endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc.,
+    or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 120 compiled Mathlib4 v4.36.0 theorems in lean_env/mathlib_scout/Generated/DirectedSupClosed.lean
+    audited by lean_env/mathlib_scout/Challenge.lean (26 curated headline theorems spanning all 10
+    universal SetLike.DirectedSupClosed constructors/lemmas and all 14 concrete algebraic, lattice,
+    and first-order logic families: 1 zero-axiom, 2 [propext, Quot.sound], 23 [propext,
+    Classical.choice, Quot.sound]; 0 sorryAx, 0 native_decide, 0 custom axioms), alongside the
+    11-module mathlib4_pr/ DirectedSupClosed stack (323 theorems) and 3-module mathlib4_pr_next/
+    SetLikeNext stack (100 theorems), totaling 461 explicit positive Lean theorem declarations
+    across 24 Lean files with 0 sorry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean_env/mathlib_scout/Challenge.lean"
+  verification_command: "cd lean_env/mathlib_scout && lake build Generated.DirectedSupClosed Challenge && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean && agy-verify publish-audit --repo MathAbstract --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "SetLike.DirectedSupClosed.of_coe_iSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.of_mem_sSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.coe_sSup_of_directedOn"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.mem_sSup_of_directedOn"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.coe_iSup_of_directed"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.mem_iSup_of_directed"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.coe_iSup_of_chain"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.mem_iSup_of_chain"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.coe_iSup_eq_iUnion_finset_coe_biSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "SetLike.DirectedSupClosed.isMulCommutative_iSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Forwarding.Subsemigroup_coe_iSup_of_directed_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Forwarding.Submonoid_isMulCommutative_iSup_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Forwarding.Subgroup_coe_iSup_eq_iUnion_finset_coe_biSup_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Forwarding.Subsemiring_coe_sSup_of_directedOn_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Forwarding.Subring_isMulCommutative_iSup_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Forwarding.Submodule_coe_iSup_of_chain_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.FirstOrder_Substructure_coe_iSup_of_directed"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.FirstOrder_Substructure_coe_iSup_eq_iUnion_finset_coe_biSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.IntermediateField_mem_iSup_of_directed"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.IntermediateField_isMulCommutative_iSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.NonUnitalStarSubalgebra_coe_iSup_of_chain"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.NonUnitalSubalgebra_mem_sSup_of_directedOn"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.NonUnitalSubring_coe_iSup_of_chain"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.NonUnitalSubsemiring_mem_iSup_of_chain"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.Subalgebra_mem_iSup_of_chain"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MathAbstract.Transferred.Subfield_isMulCommutative_iSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 26 audited headline theorems in lean_env/mathlib_scout/Challenge.lean are machine-checked
+    against Mathlib4 v4.36.0 (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with 0 sorryAx,
+    0 native_decide, and 0 custom axioms. Because Mathlib4 transitive closures exceed 300 MB per
+    theorem, external NDJSON replay (nanoda_bin/con-leche/con-ron) is skipped by agy-verify and
+    verification relies on the Lean 4.36.0 kernel (lean-kernel-challenge with -D warningAsError=true
+    -D warn.sorry=true). Rust DTS-EGAU timings, HiGHS MILP Phase-1 HARD_KILL metrics, and v4.37
+    staging diffs are verified by cargo test and pytest rather than claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Lean 4.36.0 Lake build (lake build Generated.DirectedSupClosed Challenge
+    and full default lake build, rc=0), strict Challenge.lean check (-D warningAsError=true
+    -D warn.sorry=true, 26/26 exact #guard_msgs axiom pins <= {propext, Classical.choice, Quot.sound}),
+    isolated out-of-repo T2-HN1 custom-axiom and sorry pollution rejection (rc=1), CPU-only Python
+    pytest/pr_packager audit, and agy-verify publish-audit --paranoid --palomar-ready --check-ux
+    --check-git-hygiene.
+
+alignment:
+  namespace: "SetLike.DirectedSupClosed"
+  notes: >-
+    Challenge.lean audits the Phase-2 autonomously synthesized 14-family Generated.DirectedSupClosed
+    witness (120 theorems) covering the universal Prop-valued SetLike.DirectedSupClosed API, verified
+    1-line forwarding replacements, and newly synthesized missing Mathlib4 theorems (T_new), while
+    mathlib4_pr/ and mathlib4_pr_next/ extend the same Track-1 FCA methodology to 34 families and
+    SetLikeNext (InfClosed, MapComap, BirkhoffFrink).
+  statements:
+    - source: "Universal Prop-Valued SetLike.DirectedSupClosed Mixin & 10 Factored Theorems"
+      declaration: "SetLike.DirectedSupClosed.coe_iSup_eq_iUnion_finset_coe_biSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      status: "exact"
+    - source: "Universal Commutativity Preservation Across Directed Suprema"
+      declaration: "SetLike.DirectedSupClosed.isMulCommutative_iSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      status: "exact"
+    - source: "Verified 1-Line Forwarding Replacements Across Algebraic Subobjects"
+      declaration: "MathAbstract.Forwarding.Subgroup_coe_iSup_eq_iUnion_finset_coe_biSup_fwd"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      status: "exact"
+    - source: "Autonomously Synthesized Missing Mathlib4 Theorems (FirstOrder.Language.Substructure)"
+      declaration: "MathAbstract.Transferred.FirstOrder_Substructure_coe_iSup_of_directed"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      status: "exact"
+    - source: "Autonomously Synthesized Missing Mathlib4 Theorems (IntermediateField)"
+      declaration: "MathAbstract.Transferred.IntermediateField_isMulCommutative_iSup"
+      file: "lean_env/mathlib_scout/Generated/DirectedSupClosed.lean"
+      status: "exact"

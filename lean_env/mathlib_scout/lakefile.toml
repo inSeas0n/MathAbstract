@@ -1,5 +1,5 @@
 name = "mathlib_scout"
-defaultTargets = ["MathAbstract", "exporter", "verifier", "native_au"]
+defaultTargets = ["MathAbstract", "exporter", "verifier", "native_au", "Challenge"]
 
 [[require]]
 name = "mathlib"
@@ -17,6 +17,13 @@ srcDir = "../../mathlib4_pr"
 [[lean_lib]]
 name = "SetLikeNext"
 srcDir = "../../mathlib4_pr_next"
+
+[[lean_lib]]
+name = "Generated"
+globs = ["Generated.DirectedSupClosed"]
+
+[[lean_lib]]
+name = "Challenge"
 
 [[lean_exe]]
 name = "exporter"
