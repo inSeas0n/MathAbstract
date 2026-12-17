@@ -1,0 +1,337 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{AUTOMATED MATHEMATICAL ABSTRACTION INVENTION \& LEAN 4 / MATHLIB4}
+\jdVersion{v2.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{423 Lean~4.36.0 Thms $\cdot$ 0 \texttt{\#lint} $\cdot$ +0 Imports}
+\jdLicense{Apache-2.0 / CC0-1.0 / CC-BY-4.0}
+\jdMetric{3 $\to$ 33 CompactlyGenerated (10$\times$) $\cdot$ $-$69 LOC ($-$73.4\%)}
+\jdRunningTitle{MathAbstract: Dual-Track Mathematical Abstraction Invention for Mathlib4}
+\jdRepo{https://github.com/inSeas0n/MathAbstract}{github.com/inSeas0n/MathAbstract}
+\jdDoi{https://doi.org/10.5281/zenodo.25062816}{10.5281/zenodo.25062816}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{MathAbstract: Autonomous Dual-Track Mathematical Abstraction Invention via Formal Concept Analysis, Dependent-Telescope Slotted E-Graphs, and Zero-Bloat Mathlib4 PR Synthesis}
+\jdSummary{Large formal mathematics libraries such as \texttt{Mathlib4} accumulate tens of thousands of duplicated subobject lemmas across algebra, logic, geometry, order, and topology, yet automated library-learning algorithms routinely fail when confronted with dependent type telescopes, typeclass diamonds, and transitive import bloat. Here we present \textbf{MathAbstract} (\texttt{v2.0.0}), an autonomous dual-track abstraction invention engine for Lean~4.36.0 and \texttt{Mathlib4} pairing (i)~Track-1 unsupervised Duquenne--Guigues Formal Concept Analysis (FCA) over live Lean \texttt{MetaM} declaration exports with (ii)~Track-2 Rust Dependent-Telescope Slotted E-Graph Anti-Unification (\texttt{DTS-EGAU}) and HiGHS MILP Pareto selection under strict, sealed, kernel-checked falsification gates. Across \texttt{13,242} live \texttt{Mathlib4} \texttt{v4.36.0} declarations (\texttt{44} \texttt{SetLike} / \texttt{39} root families), Track-1 FCA autonomously synthesizes a complete 11-module, 7-PR \texttt{SetLike.DirectedSupClosed} stack (\texttt{323} theorems, \texttt{406} kernel declarations, \texttt{34} concrete families across 9 domains) plus a 3-module \texttt{SetLikeNext} suite (\texttt{InfClosed}, zero-typeclass \texttt{MapComap}, and Galois-insertion-free \texttt{BirkhoffFrink}; \texttt{100} theorems, \texttt{107} declarations)---totaling \textbf{423 kernel-checked theorems}, \textbf{0~Batteries \texttt{\#lint} issues}, \textbf{+0~transitive imports} on Layer~0 (\texttt{191} imports), a \textbf{10$\times$ expansion} of concrete \texttt{IsCompactlyGenerated} instances (\texttt{3 $\to$ 33}, \texttt{rfl}-identical on all 3 existing instances), a universal algebraic Noetherian/ACC equivalence, a complete $2\times 2$ orthogonal sharpness separation (\texttt{Closeds} $\mathbb{R}$, \texttt{Opens} $\mathbb{R}$, \texttt{UpperSet Bool}), and an in-place proof deletion demo cutting \texttt{94 $\to$ 25} lines (\textbf{$-$69 LOC, $-$73.4\%}) across 6 live \texttt{master} files with automated \texttt{v4.37} packaging (\texttt{\#44353}, \texttt{\#45802}). Conversely, on the sealed Phase-1 equational split of \texttt{Mathlib.Order.Heyting.Hom} (\texttt{3,693} discovery / \texttt{1,561} holdout theorems, \texttt{0} leak), \texttt{DTS-EGAU} outperforms \texttt{B1-Stitch} by $12.6\times$ discovery bits and $2.88\times$ verified sites (\texttt{46} vs.\ \texttt{16}) yet achieves \textbf{0} admissible MILP abstractions ($\Delta M_{\mathrm{skel}} = \Delta M_{\mathrm{surf}} = 0$), triggering an explicit, uncontaminated \texttt{HARD\_KILL} verdict that delineates exactly where structural concept invention succeeds while local equational proof-term factoring saturates.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_mathabstract_hybrid.pdf}
+  \jdcaptiontwo{Dual-track mathematical abstraction invention, $10\times$ \texttt{IsCompactlyGenerated} expansion across \texttt{Mathlib4}, and zero-import-bloat in-place proof deletion.}{\textbf{a}, Nano Banana~3 studio plate showing a luminous violet octahedral abstraction crown connected via optical filaments to concrete theorem blocks, flowing into MathAbstract's three verified stages: Lean \texttt{MetaM} mining (\texttt{13,242} live declarations, \texttt{C0}--\texttt{C4} $-99.7\%$ boilerplate removal), Duquenne--Guigues FCA + Rust \texttt{DTS-EGAU} / HiGHS MILP (documenting both Track-1 synthesis and Phase-1 \texttt{HARD\_KILL}), and the 14-module \texttt{Mathlib4} PR stack (\texttt{423} kernel theorems, \texttt{0} \texttt{\#lint}, \texttt{+0} imports). \textbf{b}, Concrete \texttt{SetLike} \texttt{IsCompactlyGenerated} coverage across 5 \texttt{Mathlib4} domain slices before (\texttt{3} families: \texttt{Submodule}, \texttt{LieSubmodule}, \texttt{IntermediateField}) vs.\ after (\texttt{33} families, \texttt{+30} new instances, $10\times$ expansion, \texttt{rfl}-equal on existing 3). \textbf{c}, Kernel-verified in-place proof-body deletion across 6 live \texttt{mathlib4} \texttt{master} files at \texttt{+0} transitive imports (\texttt{94 $\to$ 25} proof lines, $-69$ net lines / $-73.4\%$, peaking at $-86.7\%$ on \texttt{LieSubmodule}).}
+  \label{fig:mathabstract_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Why Library Learning Splits into Two Distinct Tracks}
+\label{sec:intro}
+% ============================================================================
+
+Formalized mathematics in Lean~4 \cite{demoura2021lean4} and \texttt{Mathlib4} \cite{mathlib2020} has grown past hundreds of thousands of declarations spanning algebra, order theory, topology, geometry, and first-order logic. As independent contributors formalize parallel subobject hierarchies---\texttt{Subsemigroup}, \texttt{Submonoid}, \texttt{Subgroup}, \texttt{Subring}, \texttt{Submodule}, \texttt{Subalgebra}, \texttt{Subfield}, \texttt{IntermediateField}, \texttt{FirstOrder.\allowbreak Language.\allowbreak Substructure}, \texttt{Sublattice}, \texttt{Order.Ideal}, \texttt{AffineSubspace}, and more---identical theorems about directed suprema, arbitrary infima, Galois connections, compactly generated lattices, and ascending chain conditions are reproved dozens of times with subtly diverging signatures and missing APIs.
+
+Existing automated library-learning engines such as \texttt{DreamCoder} \cite{ellis2021dreamcoder}, \texttt{Stitch} \cite{bowers2023stitch}, \texttt{Babble} \cite{cao2023babble}, and \texttt{REFACTOR} \cite{zhou2024refactor} focus primarily on bottom-up syntactic anti-unification or e-graph compression over simply typed or untyped functional programs. When transplanted into mature dependent-type libraries like \texttt{Mathlib4}, local syntactic refactoring collides with four severe barriers:
+\begin{enumerate}
+  \item \textbf{Dependent-type boilerplate explosion:} Raw Lean~4 kernel \texttt{Expr} DAGs are dominated by implicit typeclass dictionaries, proof-irrelevance witnesses, and universe coercions; without canonicalization, naive Stitch extraction proposes $67\%$--$70\%$ pure boilerplate candidates.
+  \item \textbf{Typeclass diamond hazards:} Naive data-carrying abstraction mixins introduce non-defeq parallel inheritance paths that break Lean's \texttt{TransparencyMode.instances} unification across existing \texttt{Mathlib4} hierarchies.
+  \item \textbf{Transitive import bloat:} Placing a low-level \texttt{SetLike} abstraction in a file that imports \texttt{Finset} injects $+1{,}109$ unwanted transitive imports into foundational algebra files such as \texttt{Subsemigroup.Membership} (\texttt{206} base imports).
+  \item \textbf{Saturation of local proof-term factoring:} Mature, human-curated \texttt{Mathlib4} slices have already been extensively factored by human maintainers at the single-lemma equational level, creating a sharp empirical gap between \emph{local equational compression} (Track~2) and \emph{global cross-family structural concept invention} (Track~1).
+\end{enumerate}
+
+\textbf{MathAbstract} (\texttt{v2.0.0}) directly confronts this dichotomy with an autonomous, zero-trust dual-track architecture (Fig.~\ref{fig:mathabstract_hero} and Fig.~\ref{fig:ma_arch}):
+\begin{itemize}
+  \item \textbf{Track~1 --- Structural Concept Invention (FCA + Zero-Bloat PR Synthesis):} Mines \texttt{13,242} live \texttt{Mathlib4} \texttt{v4.36.0} declarations via zero-hardcoded Lean~4 \texttt{MetaM}, builds the exact Duquenne--Guigues stem basis \cite{ganter1999fca} across all \texttt{39} root (\texttt{44} total) \texttt{SetLike} families, and synthesizes strictly \texttt{Prop}-valued, diamond-free mixins (\texttt{SetLike.DirectedSupClosed}, \texttt{SetLike.InfClosed}) and zero-typeclass transport APIs (\texttt{SetLike.MapComap}) culminating in a Galois-insertion-free Birkhoff--Frink theorem and Universal Algebraic Noetherian/ACC characterization (\texttt{423} kernel-checked theorems, \texttt{0} \texttt{\#lint} issues, \texttt{+0} transitive imports).
+  \item \textbf{Track~2 --- Proof-Core Equational Factoring (\texttt{DTS-EGAU} + HiGHS MILP):} Implements a standalone Rust engine combining canonicalization (\texttt{C0}--\texttt{C4}, $-99.66\%$ boilerplate constants, $100.0\%$ boilerplate FP elimination), Klein-4 \texttt{Dual}/\texttt{Op}-NNF normalization, AC-bag flattening, sort/type-index guarded slotted e-graph anti-unification (\texttt{DTS-EGAU}), live Lean~4 multi-site proof-term splicing with \texttt{D0}--\texttt{D2} deduplication, and exact \texttt{HiGHS} MILP Pareto selection. On sealed \texttt{Mathlib.Order.Heyting.Hom}, Track~2 yields an honest, uncontaminated \texttt{HARD\_KILL} ($\Delta M_{\mathrm{skel}} = \Delta M_{\mathrm{surf}} = 0$), establishing a rigorous empirical falsification boundary.
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.45cm, align=center, inner sep=5.5pt] (src) at (0, 0)
+    {\sffamily\footnotesize\bfseries Live Mathlib4\\[-1pt]\scriptsize \texttt{v4.36.0} \texttt{MetaM} Export\\[-1pt]\scriptsize 13,242 Decls / 44 \texttt{SetLike}};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=2.95cm, align=center, inner sep=5.5pt] (canon) at (3.55, 0)
+    {\sffamily\footnotesize\bfseries C0--C4 Canonicalizer\\[-1pt]\scriptsize DAG Nodes $-40.41\%$\\[-1pt]\scriptsize Boilerplate $-99.66\%$\\[-1pt]\scriptsize Sealed SHA-256 Splits};
+
+  \node[draw=GRGreen, fill=AGGreenSoft, rounded corners=3pt, text width=3.95cm, align=center, inner sep=5.5pt] (t1) at (8.05, 0.98)
+    {\sffamily\footnotesize\bfseries\color{GRGreen} Track 1: Duquenne--Guigues FCA\\[-1pt]\scriptsize\color{GRBody} Zero-Hardcoded Concept Lattice\\[-1pt]\scriptsize\color{GRBody} \texttt{DirectedSupClosed} + \texttt{InfClosed} + \texttt{MapComap}\\[-1pt]\scriptsize\color{GRBody} Birkhoff--Frink + Universal Noetherian/ACC};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=3.95cm, align=center, inner sep=5.5pt] (t2) at (8.05, -0.98)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} Track 2: Rust \texttt{DTS-EGAU} + MILP\\[-1pt]\scriptsize\color{GRBody} Klein-4 \texttt{Dual}/\texttt{Op}-NNF + AC-Bags\\[-1pt]\scriptsize\color{GRBody} Multi-Site \texttt{Expr} Splice + \texttt{D0}--\texttt{D2} Dedup\\[-1pt]\scriptsize\color{GRBody} Phase-1 \texttt{Heyting.Hom}: Honest \texttt{HARD\_KILL}};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.25cm, align=center, inner sep=5.5pt] (pr) at (12.65, 0.98)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} 14-Module PR Stack\\[-1pt]\scriptsize\color{GRBody} 423 Thms $\cdot$ 0 \texttt{\#lint} $\cdot$ \texttt{+0} Imp.\\[-1pt]\scriptsize\color{GRBody} $3\to 33$ \texttt{IsCompactlyGenerated}\\[-1pt]\scriptsize\color{GRBody} \texttt{pr\_packager} (\texttt{v4.36}/\texttt{v4.37})};
+
+  \node[draw=GRSlate, fill=GRMist, rounded corners=3pt, text width=3.25cm, align=center, inner sep=5.5pt] (gate) at (12.65, -0.98)
+    {\sffamily\footnotesize\bfseries Zero-Trust Kernel Gates\\[-1pt]\scriptsize \texttt{warningAsError} + \texttt{collectAxioms}\\[-1pt]\scriptsize Diamond \texttt{rfl} Check + $2\times 2$ Sharp\\[-1pt]\scriptsize 36 Python + 8 Rust Tests PASS};
+
+  \draw[->, color=GRInk] (src.east) -- (canon.west);
+  \draw[->, color=GRGreen] (canon.east) -- (5.55, 0) -- (5.55, 0.98) -- (t1.west);
+  \draw[->, color=AGGoldInk] (canon.east) -- (5.55, 0) -- (5.55, -0.98) -- (t2.west);
+  \draw[->, color=AGVioletInk] (t1.east) -- (pr.west);
+  \draw[->, color=GRSlate] (t2.east) -- (gate.west);
+  \draw[<->, dashed, color=GRSlate] (pr.south) -- (gate.north);
+\end{tikzpicture}}
+\caption{Dual-track architecture of \textbf{MathAbstract} (\texttt{v2.0.0}). Live \texttt{Mathlib4} \texttt{MetaM} exports pass through \texttt{C0}--\texttt{C4} canonicalization into two independent tracks: Track-1 Formal Concept Analysis synthesizes diamond-free \texttt{Prop} mixins (\texttt{DirectedSupClosed}, \texttt{InfClosed}) and zero-typeclass \texttt{MapComap} transport across 14 Lean~4 modules (\texttt{423} kernel theorems, \texttt{+0} imports), while Track-2 Rust \texttt{DTS-EGAU} + HiGHS MILP tests equational micro-factoring under sealed holdout and dedup gates, recording an honest Phase-1 \texttt{HARD\_KILL}.}
+\label{fig:ma_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Track-1 Structural Synthesis: DirectedSupClosed and SetLikeNext}
+\label{sec:track1}
+% ============================================================================
+
+Track~1 mines a formal context $\mathbb{K} = (G, M, I)$ directly from the live Lean~4 \texttt{Environment}, where objects $G$ are concrete \texttt{SetLike} subobject families (\texttt{44} total / \texttt{39} root families excluding \texttt{@[to\_additive]} twins across \texttt{13,242} live \texttt{Mathlib4} \texttt{v4.36.0} declarations) and attributes $M$ are canonicalized API lemma schemas (e.g., \texttt{coe\_\allowbreak sSup\_\allowbreak of\_\allowbreak directedOn}, \texttt{coe\_\allowbreak sInf}, \texttt{gc\_\allowbreak map\_\allowbreak comap}, \texttt{isCompactly\-Generated}). Computing the exact Duquenne--Guigues canonical implication basis (\texttt{FormalContext.\allowbreak duquenne\_\allowbreak guigues\_\allowbreak basis}) and near-implication transfer detector (\texttt{detect\_\allowbreak near\_\allowbreak implication\_\allowbreak transfers}) requires \emph{zero hardcoded family lists} and surfaces two synergistic breakthrough stacks.
+
+\subsection{Phase-2 Initial Witness to 11-Module \texttt{SetLike.DirectedSupClosed} Stack}
+
+On the initial 14-family live \texttt{Mathlib4} export (\texttt{2,207} declarations, SHA-256 \texttt{419a8676...}), Duquenne--Guigues FCA produced \texttt{7} universal implications (\texttt{10} full) and automatically recovered the inverted dependency graph (\texttt{mem\_\allowbreak to\_\allowbreak coe}, \texttt{coe\_\allowbreak to\_\allowbreak mem}, \texttt{coe\_\allowbreak only\_\allowbreak missing\_\allowbreak mem}, \texttt{mem\_\allowbreak only\_\allowbreak missing\_\allowbreak coe}, and \texttt{independent\_\allowbreak or\_\allowbreak closure\_\allowbreak base}) across all 14 families---including \texttt{FirstOrder.\allowbreak Language.\allowbreak Substructure}. The generated Phase-2 witness (\texttt{DirectedSupClosed\_\allowbreak generated.\allowbreak lean}, compiling in $20.97\,\mathrm{s}$ with \texttt{diamond\_\allowbreak gate\_\allowbreak ok=true}, \texttt{heartbeats=4992}) factored \texttt{8} universal theorems, \texttt{65} verified 1-line forwarding replacements (\texttt{148} body tokens vs.\ \texttt{124,958} original exported tokens), and \textbf{45 genuinely missing Mathlib4 theorems} (\texttt{T\_new}) verified absent from both \texttt{mathlib\_\allowbreak dag.\allowbreak sqlite} and the pre-elaboration live \texttt{Environment}.
+
+Scaling this discovery into an upstream-ready stacked PR series (\texttt{mathlib4\_pr/}, \texttt{11} modules, \texttt{7} logical PRs, \texttt{3,281} lines, \texttt{323} theorems, \texttt{406} kernel declarations; Table~\ref{tab:ma_prstack}) yields five mathematical and engineering advances:
+\begin{enumerate}
+  \item \textbf{Zero-Diamond 1-Axiom \texttt{Prop} Mixin (\texttt{PR 1a}, \texttt{191} imports):}
+  \begin{equation}
+  \begin{aligned}
+    \texttt{DirectedSupClosed}\,(A, B) \;\equiv\; &\forall S \neq \emptyset,\; \mathrm{Dir}(S) \implies \\
+    &\uparrow(\sup S) = \bigcup_{s \in S} \uparrow s.
+  \end{aligned}
+  \end{equation}
+  Because \texttt{DirectedSupClosed} is strictly \texttt{Prop}-valued (verified by Lean \texttt{MetaM} \texttt{.sort l => l.isZero}), proof irrelevance guarantees \emph{zero} typeclass diamonds. Splitting \texttt{DirectedSupClosed.lean} (\texttt{191} transitive imports) from \texttt{DirectedSupClosed/\allowbreak Finset.lean} (\texttt{1,315} imports) avoids $+1{,}109$ import bloat on \texttt{Subsemigroup.\allowbreak Membership} (\texttt{206} base imports), achieving \textbf{+0 net transitive imports} across all 12 checked concrete targets.
+  \item \textbf{Scott Continuity Bridge (\texttt{PR 1b}, \texttt{200} imports):} Proves \texttt{SetLike.\allowbreak directedSupClosed\_\allowbreak iff\_\allowbreak scottContinuous} without requiring \texttt{[IsConcreteLE]} and registers \texttt{@[fun\_prop] SetLike.\allowbreak scottContinuous\_\allowbreak coe}.
+  \item \textbf{Birkhoff--Frink \& 10$\times$ Expansion of \texttt{IsCompactly\allowbreak Generated} (\texttt{PR 2b} + \texttt{PR 3}--\texttt{7a}):} For any \texttt{Galois\allowbreak Insertion l SetLike.coe}, \texttt{SetLike.\allowbreak directedSup\allowbreak Closed\_\allowbreak iff\_\allowbreak finitary\_\allowbreak closure}, \texttt{SetLike.\allowbreak isCompactly\allowbreak Generated\_\allowbreak of\_\allowbreak galois\allowbreak Insertion}, and \texttt{SetLike.\allowbreak isCompact\allowbreak Element\_\allowbreak iff\_\allowbreak exists\_\allowbreak finset} prove compact generation \emph{once}. Whereas \texttt{Mathlib4} \texttt{v4.36.0} provided \texttt{IsCompactly\allowbreak Generated} for only \textbf{3} concrete \texttt{SetLike} families (\texttt{Submodule}, \texttt{LieSubmodule}, \texttt{Intermediate\allowbreak Field}), our stack adds \textbf{30 brand-new instances} (\texttt{3 $\to$ 33}, a \textbf{10$\times$} expansion across Groups/\allowbreak Actions, Rings/\allowbreak Ideals, Modules/\allowbreak Algebras/\allowbreak Star/\allowbreak Lie, Fields, First-Order Logic, Affine/\allowbreak Convex/\allowbreak Projective Geometry, and Order/\allowbreak Lattices) while proving \texttt{rfl} definitional equality on all 3 existing instances under \texttt{Transparency\allowbreak Mode.\allowbreak instances}.
+  \item \textbf{Universal \texttt{@[to\_additive]} Commutativity (\texttt{PR 2c}, \texttt{204} imports):} Factors \texttt{isMul\allowbreak Commutative\_\allowbreak iSup} and supplies missing \texttt{sSup}, \texttt{OrderHom}, and \texttt{coe\_\allowbreak bot} variants once for all multiplicative and additive subobjects.
+  \item \textbf{Cross-Domain Reach \& Live \texttt{v4.37} Packaging:} Extends across 9 domains (34 families total, including \texttt{TopologicalSpace.Opens}, which is \texttt{DirectedSupClosed} yet proved $\neg \texttt{IsCompactlyGenerated}$ on $\mathbb{R}$). Our automated packager (\texttt{mathabstract.pr\_packager --target v4.37}) tracks live upstream \texttt{mathlib4} \texttt{master} (\texttt{adb3e4e397d5}, \texttt{v4.37.0-rc2}), rewriting \texttt{IsConcreteLE} $\to$ \texttt{IsMemLE} (PR~\texttt{\#44353}) and \texttt{ScottContinuous} $\to$ \texttt{UpperScottContinuous} (PR~\texttt{\#45802}) while keeping all lines $\le 100$ characters.
+\end{enumerate}
+
+\subsection{Track-1 Next-Cluster Breakthrough: \texttt{SetLikeNext} (Moore Closure, \texttt{MapComap}, and GI-Free Birkhoff--Frink)}
+
+Running unsupervised Duquenne--Guigues FCA over all \texttt{13,242} live \texttt{Mathlib4} \texttt{v4.36.0} declarations (\texttt{39} root / \texttt{44} total \texttt{SetLike} families) independently ranked five next-wave clusters (Table~\ref{tab:ma_fca_clusters}): \texttt{\#1 SetLike.InfClosed} (\texttt{29} root / \texttt{34} all families, \texttt{170} present cells, \texttt{62} empty cells, \texttt{12} DG implications, \texttt{47} near-transfers), \texttt{\#2 SetLike.MapComap} (\texttt{28} root / \texttt{31} all, \texttt{366} present, \texttt{446} empty, \texttt{59} DG implications), \texttt{\#3 Closure\_GI} (\texttt{19} root), \texttt{\#4 Copy\_Range} (\texttt{21} root), and \texttt{\#5 FG\_Noetherian} (\texttt{5} root).
+
+Crucially, clusters \texttt{\#1}, \texttt{\#3}, and \texttt{\#5} collapse into a single canonical algebraic-lattice backbone in \texttt{mathlib4\_pr\_next/SetLikeNext/} (\texttt{3} modules, \texttt{107} declarations, \texttt{100} theorems, \texttt{0} \texttt{\#lint} issues, \texttt{+0} imports at \texttt{191} Layer-0 imports):
+
+\begin{theorem}[{Moore Closure, GI-Free Birkhoff--Frink, \& Universal Noetherianity; \texttt{SetLikeNext}}]
+Let $(A, B)$ be a \texttt{SetLike} complete lattice with concrete inclusion order (\texttt{IsConcreteLE} / \texttt{IsMemLE}).
+\begin{enumerate}
+  \item \emph{Moore Closure Equivalence (\texttt{InfClosed.lean}, 227 lines):} $A$ satisfies the 1-axiom \texttt{Prop} mixin \texttt{SetLike.InfClosed} ($\forall S,\; \uparrow(\inf S) = \bigcap_{s \in S} \uparrow s$) \emph{if and only if} \texttt{SetLike.coe} admits a left-adjoint \texttt{GaloisInsertion} (\texttt{SetLike.\allowbreak infClosed\_\allowbreak iff\_\allowbreak exists\_\allowbreak galoisInsertion}), explicitly realized by \texttt{mooreClosure s := sInf \{a | s <= a\}} and \texttt{mooreGI}.
+  \item \emph{Galois-Insertion-Free Birkhoff--Frink (\texttt{BirkhoffFrink.lean}, 376 lines):} Combining the two 1-axiom \texttt{Prop} mixins \texttt{[InfClosed A B]} and \texttt{[DirectedSupClosed A B]} yields \texttt{IsCompactlyGenerated A} (\texttt{SetLike.\allowbreak isCompactlyGenerated\_\allowbreak of\_\allowbreak infClosed\_\allowbreak directedSupClosed}) and characterizes compact elements as finite Moore closures (\texttt{isCompactElement\_\allowbreak iff\_\allowbreak exists\_\allowbreak finset\_\allowbreak mooreClosure}) without hand-constructing any \texttt{GaloisInsertion}.
+  \item \emph{Universal Algebraic Noetherian / ACC Theorem:} For every \texttt{[InfClosed A B] [DirectedSupClosed A B]} complete lattice,
+  \begin{align*}
+    &\texttt{WellFoundedGT}\; A \\
+    &\quad\iff \forall a,\; \texttt{IsCompactElement}\; a \\
+    &\quad\iff \forall a,\; \exists t : \texttt{Finset}\; B,\; \texttt{mooreClosure}\; t = a,
+  \end{align*}
+  generalizing \texttt{isNoetherian\_\allowbreak iff\_\allowbreak fg} across all 9 domains (\texttt{wellFoundedGT\_\allowbreak iff\_\allowbreak forall\_\allowbreak exists\_\allowbreak finset}).
+  \item \emph{Zero-Typeclass \texttt{MapComap} Transport (\texttt{MapComap.lean}, 274 lines):} Factoring solely from two carrier equalities $(\forall p,\; \uparrow(\mathrm{map}\; p) = f '' p)$ and $(\forall q,\; \uparrow(\mathrm{comap}\; q) = f^{-1} q)$ yields \texttt{23} universal lemmas (\texttt{gc\_\allowbreak map\_\allowbreak comap\_\allowbreak of\_\allowbreak coe}, monotonicity, \texttt{bot}/\texttt{top}/\texttt{sup}/\texttt{inf}/\texttt{sSup}/\texttt{iSup}/\texttt{sInf}/\texttt{iInf}, adjunction, \texttt{map\_\allowbreak closure}, and \texttt{id}/\texttt{comp} functoriality) with \textbf{0} new morphism typeclasses, instantiated across \texttt{34} concrete \texttt{InfClosed} families and \texttt{13} 1-line \texttt{MapComap} witnesses.
+\end{enumerate}
+\end{theorem}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Complete 14-module \textbf{MathAbstract} (\texttt{v2.0.0}) kernel-verified Lean~4.36.0 \texttt{Mathlib4} synthesis inventory (\texttt{423} theorems, \texttt{513} total declarations, \texttt{0} \texttt{sorry}, \texttt{0} Batteries \texttt{\#lint} issues, \texttt{+0} transitive imports across all 12 checked targets).}
+\label{tab:ma_prstack}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrc@{}}
+\toprule
+\jdheadrow
+\textbf{PR / Stack} & \textbf{Module} & \textbf{Lines} & \textbf{Families} & \textbf{New \texttt{IsCompGen}} & \textbf{Theorems} & \textbf{Trans.\ Imports ($\Delta$)} \\
+\midrule
+PR 1a & \texttt{DirectedSupClosed.lean} (Core \texttt{Prop} mixin) & 347 & --- & --- & 25 & 191 (\textbf{+0}) \\
+PR 1b & \texttt{DirectedSupClosed/Scott.lean} (\texttt{ScottContinuous}) & 73 & --- & --- & 3 & 200 (\textbf{+0}) \\
+PR 2a & \texttt{DirectedSupClosed/Finset.lean} (\texttt{Finset} layer) & 90 & --- & --- & 5 & 1{,}315 (\textbf{+0}) \\
+PR 2b & \texttt{DirectedSupClosed/CompactlyGenerated.lean} & 229 & --- & --- & 10 & 1{,}315 (\textbf{+0}) \\
+PR 2c & \texttt{DirectedSupClosed/Algebra.lean} (\texttt{IsMulCommutative}) & 112 & --- & --- & 8 & 204 (\textbf{+0}) \\
+PR 3 & \texttt{DirectedSupClosed/Group.lean} (Group / Action) & 451 & 10 & +10 & 80 & \textbf{+0} \\
+PR 4 & \texttt{DirectedSupClosed/Ring.lean} (Ring / Ideal) & 504 & 6 & +6 & 52 & \textbf{+0} \\
+PR 5 & \texttt{DirectedSupClosed/ModuleAlgebra.lean} (Mod/Alg/Star/Lie) & 538 & 7 & +5 (2 \texttt{rfl}) & 57 & \textbf{+0} \\
+PR 6 & \texttt{DirectedSupClosed/Field.lean} (Field / IntermField) & 200 & 2 & +1 (1 \texttt{rfl}) & 22 & \textbf{+0} \\
+PR 7a & \texttt{DirectedSupClosed/CrossDomain.lean} (Logic/Geom/Order/Top) & 621 & 9 & +8 & 57 & \textbf{+0} \\
+PR 7b & \texttt{DirectedSupClosed/Sharpness.lean} (3 counterexamples) & 116 & --- & --- & 4 & \textbf{+0} \\
+\midrule
+Next-1 & \texttt{SetLikeNext/InfClosed.lean} (Moore Closure) & 227 & --- & --- & 19 & 191 (\textbf{+0}) \\
+Next-2 & \texttt{SetLikeNext/MapComap.lean} (Zero-TC Galois transport) & 274 & --- & --- & 23 & 191 (\textbf{+0}) \\
+Next-3 & \texttt{SetLikeNext/BirkhoffFrink.lean} (GI-Free BF + ACC + $2\times 2$) & 376 & 34 + 13 & Universal & 58* & Umbrella \\
+\midrule
+\jdbestrow
+\textbf{Total} & \textbf{14 Lean 4.36.0 Modules (\texttt{11} PR + \texttt{3} Next)} & \textbf{4{,}158} & \textbf{34 (9 dom.)} & \textbf{+30 ($3 \to 33$)} & \textbf{423 (513 decls)} & \textbf{0 \texttt{\#lint} $\cdot$ +0 imp.} \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}
+\begin{minipage}{\textwidth}\raggedright\footnotesize\color{GRSlate}
+$^*$Audited total across \texttt{SetLikeNext/} is \texttt{100} kernel-checked theorems (\texttt{107} declarations, including \texttt{34} concrete \texttt{InfClosed} instances, \texttt{13} 1-line \texttt{MapComap} witnesses, and \texttt{@[to\_additive]} companions) verified with \texttt{0} Batteries \texttt{\#lint} issues; combined with \texttt{323} theorems (\texttt{406} declarations) in \texttt{mathlib4\_pr/} gives \texttt{423} theorems (\texttt{513} declarations).
+\end{minipage}
+\end{table*}
+
+\subsection{Complete $2\times 2$ Orthogonal Sharpness Separation}
+
+To prove that neither \texttt{SetLike.\allowbreak InfClosed} nor \texttt{SetLike.\allowbreak DirectedSupClosed} is redundant, \texttt{SetLikeNext/\allowbreak BirkhoffFrink.lean} mechanizes all four truth-table quadrants over concrete \texttt{Mathlib4} types (Table~\ref{tab:ma_2x2}), verifying both strict axiom independence and necessity for compact generation (\texttt{Opens} $\mathbb{R}$ is \texttt{DirectedSupClosed} yet fails \texttt{IsCompactlyGenerated}).
+
+\begin{table}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Kernel-verified $2\times 2$ orthogonal sharpness separation (\texttt{SetLikeNext/BirkhoffFrink.lean}).}
+\label{tab:ma_2x2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ccll@{}}
+\toprule
+\jdheadrow
+\textbf{\texttt{InfCl.}} & \textbf{\texttt{DirSup}} & \textbf{Concrete Witness} & \textbf{Verified Property} \\
+\midrule
+\textbf{1} & \textbf{1} & 32 alg./logic/geom./order fam. & \texttt{IsCompactlyGenerated} + ACC $\leftrightarrow$ FG \\
+\textbf{1} & \textbf{0} & \texttt{TopologicalSpace.Closeds} $\mathbb{R}$ & Moore closure; $\bigcup_n [\frac{1}{n+1}, 1]$ non-closed \\
+\textbf{0} & \textbf{1} & \texttt{TopologicalSpace.Opens} $\mathbb{R}$ & $\bigcap_n (-\frac{1}{n+1}, \frac{1}{n+1}) = \{0\}$; $\neg\texttt{IsCompGen}$ \\
+\textbf{0} & \textbf{0} & \texttt{UpperSet Bool} & Reversed order ($\top = \emptyset$); fails both \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Zero-Bloat In-Place Proof Deletion Demo on Live \texttt{master}}
+
+Audited directly against live \texttt{mathlib4} \texttt{master} (\texttt{adb3e4e397d5}, \texttt{v4.37.0-rc2}, \texttt{0} upstream collisions), replacing duplicated directed-supremum, commutativity, and compactness proofs in 6 existing files (\texttt{Subsemigroup.\allowbreak Membership}, \texttt{Submonoid.\allowbreak Membership}, \texttt{Subgroup.\allowbreak Lattice}, \texttt{LinearAlgebra.\allowbreak Span.\allowbreak Basic}, \texttt{Lie.\allowbreak Submodule}, and \texttt{IntermediateField.\allowbreak Adjoin.\allowbreak Basic}) with 1-line \texttt{SetLike.*} calls deletes \textbf{69 net proof-body lines} (\texttt{94 $\to$ 25}, \textbf{$-73.4\%$}) across \texttt{25} declarations (\texttt{38} incl.\ \texttt{@[to\_additive]}) with \textbf{+0} net transitive imports and \texttt{rfl} preservation on all 3 existing \texttt{IsCompactlyGenerated} instances.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Unsupervised Track-1 Duquenne--Guigues FCA cluster ranking across \texttt{13,242} live \texttt{Mathlib4} \texttt{v4.36.0} declarations (\texttt{39} root / \texttt{44} total \texttt{SetLike} families; \texttt{reports/track1\_fca\_next\_clusters.md}). Clusters \texttt{\#1}, \texttt{\#3}, and \texttt{\#5} unify cleanly in \texttt{SetLikeNext/BirkhoffFrink.lean}.}
+\label{tab:ma_fca_clusters}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clrrrrrl@{}}
+\toprule
+\jdheadrow
+\textbf{Rank} & \textbf{FCA Cluster} & \textbf{Root (All)} & \textbf{Present} & \textbf{Empty} & \textbf{DG Basis} & \textbf{Near-Tr.} & \textbf{Top Repeated Lemmas (Root Count)} \\
+\midrule
+\jdbestrow
+\textbf{1} & \texttt{SetLike.InfClosed} (Moore) & 29 (34) & 170 & 62 & 12 & 47 & \texttt{coe\_inf} (25), \texttt{coe\_sInf} (22), \texttt{coe\_top} (22), \texttt{mem\_top} (22) \\
+\jdbestrow
+\textbf{2} & \texttt{SetLike.MapComap} (Galois) & 28 (31) & 366 & 446 & 59 & 29 & \texttt{map} (26), \texttt{coe\_map} (24), \texttt{mem\_map} (24), \texttt{gc\_map\_comap} (19) \\
+\textbf{3} & \texttt{Closure\_GI} & 19 (22) & 124 & 142 & 17 & 1 & \texttt{gi} (18), \texttt{closure} (11), \texttt{closure\_le} (11), \texttt{closure\_mono} (10) \\
+\textbf{4} & \texttt{Copy\_Range} & 21 (25) & 62 & 64 & 7 & 1 & \texttt{copy} (20), \texttt{copy\_eq} (20), \texttt{coe\_copy} (19) \\
+\textbf{5} & \texttt{FG\_Noetherian} & 5 (7) & 14 & 16 & 6 & 0 & \texttt{FG} (5), \texttt{fg\_def} (3), \texttt{fg\_bot} (3), \texttt{fg\_iff\_compact} (1) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Track-2 Equational Engine (DTS-EGAU) and Honest Phase-1 HARD\_KILL}
+\label{sec:track2}
+% ============================================================================
+
+To evaluate whether bottom-up equational proof-term refactoring can match or complement Track-1 structural concept invention, MathAbstract implements a complete, zero-trust Track-2 pipeline in Rust (\texttt{rust\_engine/}, \texttt{8/8} unit tests), Lean~4 (\texttt{lean\_env/std\_scout/}), and Python (\texttt{python/mathabstract/}, \texttt{36} tests, \texttt{HiGHS} MILP).
+
+\subsection{Canonicalization (C0--C4) and Dependent-Telescope Slotted E-Graphs}
+
+Before anti-unification, our Lean~4 exporter applies four canonicalization passes (\texttt{C0}--\texttt{C4}): stripping proof-irrelevance terms (\texttt{C3}), abstracting typeclass instances (\texttt{C2}), compressing decidability certificates (\texttt{C1}), and eliding boilerplate projection chains (\texttt{C1.5}). On Phase~0 (\texttt{2,918} public \texttt{Init}+\texttt{Std} theorems across 8 modules, \texttt{artifacts/phase0\_summary.json}), \texttt{C0}--\texttt{C4} slashes average \texttt{Expr} DAG size by \textbf{40.41\%} ($203.04 \to 121.00$ nodes), cuts boilerplate constants by \textbf{99.66\%} ($24{,}992 \to 85$), shrinks corpus bits by $58.7\%$ ($9.10\mathrm{M} \to 3.76\mathrm{M}$), and achieves \textbf{100.0\% boilerplate false-positive elimination} ($67 \to 0$ boilerplate candidates vs.\ \texttt{no\_c15\_stitch}).
+
+Our Rust \texttt{DTS-EGAU} engine then normalizes terms under Klein-4 \texttt{Dual}/\texttt{Op}-NNF involutions (preventing cycles), flattens associative-commutative bags, and performs bounded slotted e-graph saturation (\texttt{300,215} e-nodes, \texttt{2,998} R1 merges on Phase~0) guarded by strict sort-matching (\texttt{0} sort-mismatch merges) and dependent type-index safety checks (\texttt{2,222} unsafe type-index rewrites blocked on Phase~0). Candidates are scored under dual-channel MDL ($\Delta M_{\mathrm{skel}}$ on proof skeletons and real \texttt{ppExpr} $\Delta M_{\mathrm{surf}}$ on surface tokens), verified via multi-site Lean~4 kernel splicing (\texttt{$\ge 3$} decls across \texttt{$\ge 2$} modules, \texttt{$\Delta\text{heartbeats} \le 25\%$}), filtered through \texttt{D0}--\texttt{D2} deduplication (exact defeq, hypothesis-discharged subsumption, and \texttt{@[to\_dual]}/\texttt{@[to\_additive]} orbit checks), and selected by exact \texttt{HiGHS} MILP.
+
+\subsection{Phase-1 Sealed Split (\texttt{Mathlib.Order.Heyting.Hom}): Honest \texttt{HARD\_KILL}}
+
+Phase~1 runs Track~2 on a sealed, zero-leak split of \texttt{Mathlib.\allowbreak Order.\allowbreak Heyting.\allowbreak Hom} (\texttt{manifests/\allowbreak phase1\_\allowbreak split.json}, SHA-256 \texttt{4c4dbccd...}; \texttt{164} discovery modules / \texttt{3,693} theorems vs.\ \texttt{13} holdout modules / \texttt{1,561} theorems; \texttt{disc\_\allowbreak to\_\allowbreak ho\_\allowbreak leak = 0} transitively verified against \texttt{mathlib\_\allowbreak dag.\allowbreak sqlite}; \texttt{425} classes, \texttt{1,230} \texttt{@[to\_dual]} twins). Table~\ref{tab:ma_phase1} reports the full comparison across all five methods (\texttt{reports/\allowbreak phase1\_\allowbreak report.md}, \texttt{reports/\allowbreak audit\_\allowbreak phase1\_\allowbreak phase2.md}).
+
+Two clear scientific findings emerge:
+\begin{enumerate}
+  \item \textbf{\texttt{DTS-EGAU} dominates syntactic Stitch baselines in raw semantic discovery:} On discovery, \texttt{DTS-EGAU} eliminates $100.0\%$ of boilerplate ($70 \to 0$), uncovers \texttt{47} candidates missed by \texttt{B0}/\texttt{B1-Stitch} (\texttt{13} on sealed holdout $H_{\mathrm{in}}$), delivers \textbf{$12.6\times$} more estimated discovery bits ($140{,}249.2$ vs.\ $11{,}146.6$) and \textbf{$3.32\times$} more holdout bits ($14{,}329.6$ vs.\ $4{,}316.9$), and achieves \textbf{$2.88\times$} more kernel-verified rewrite sites (\texttt{46} sites across \texttt{14} candidates vs.\ \texttt{16} across \texttt{5} for \texttt{B1-Stitch}, with \texttt{22/40} genuinely brand-new lemmas after \texttt{D0}/\texttt{D1} dedup and \texttt{0} \texttt{sorryAx}).
+  \item \textbf{Honest \texttt{HARD\_KILL} on mature human-factored \texttt{Mathlib4} proof terms:} When strict dual-channel admissibility is enforced---requiring genuine positive surface-token compression ($\Delta M_{\mathrm{surf}} > 0$ via real \texttt{ppExpr}) across $\ge 3$ declarations in $\ge 2$ modules after \texttt{D0}--\texttt{D2} dedup---\textbf{0} candidates across all 5 methods survive into the \texttt{HiGHS} MILP ($\Delta M_{\mathrm{skel}} = 0.0$, $\Delta M_{\mathrm{surf}} = 0.0$), triggering an automatic \texttt{HARD\_KILL} verdict ($1.974\,\mathrm{min}$ wall time).
+\end{enumerate}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Sealed Phase-1 Track-2 audit on \texttt{Mathlib.Order.Heyting.Hom} (\texttt{3,693} discovery / \texttt{1,561} holdout theorems, \texttt{0} leak; \texttt{reports/audit\_phase1\_phase2.md}). \texttt{DTS-EGAU} dominates syntactic Stitch on raw bits and kernel-verified sites, yet strict dual-channel MDL triggers an honest \texttt{HARD\_KILL}.}
+\label{tab:ma_phase1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrccc@{}}
+\toprule
+\jdheadrow
+\textbf{Method} & \textbf{Elapsed (ms)} & \textbf{Disc.\ Bits} & \textbf{Holdout $H_{\mathrm{in}}$ Bits} & \textbf{Stitch-Missed} & \textbf{Verif.\ (\texttt{D0}/\texttt{D1}/New)} & \textbf{Kernel Sites (Cands/Sites)} & \textbf{MILP Sel.\ ($\Delta M$)} \\
+\midrule
+\texttt{no\_c15\_stitch} & 4{,}958.8 & 63{,}799.7 (70 BP) & --- & 0 & 0 / 0 / 0 & 0 / 0 & 0 (0.0) \\
+\texttt{b0\_stitch} & 1{,}372.3 & 11{,}146.6 & --- & 0 & 16 / 10 / 14 & 5 / 16 & 0 (0.0) \\
+\texttt{b1\_stitch} & 1{,}290.9 & 11{,}146.6 & 4{,}316.9 & 0 & 16 / 10 / 14 & 5 / 16 & 0 (0.0) \\
+\texttt{b2\_lgg} & 1{,}890.2 & 13{,}480.6 & --- & 0 & 13 / 6 / 21 & 8 / 17 & 0 (0.0) \\
+\jdbestrow
+\texttt{dts\_egau} & 29{,}338.2 & \textbf{140{,}249.2} (12.6$\times$) & \textbf{14{,}329.6} (3.32$\times$) & \textbf{47} (13 $H_{\mathrm{in}}$) & 14 / 4 / \textbf{22} & \textbf{14 / 46} (2.88$\times$) & \textbf{0 (HARD\_KILL)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Honest Regime Boundaries and Upstream Governance}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific Boundaries \& Upstream Policy (\texttt{v2.0.0})}
+\begin{enumerate}
+  \item \textbf{Where Track-2 Equational Factoring Fails (Phase-1 \texttt{HARD\_KILL}):} Mature human-curated \texttt{Mathlib4} modules (\texttt{Order.Heyting.Hom}) are already tightly factored at the local proof-term level; injecting generic multi-site helper lemmas incurs signature overhead that exceeds local surface savings ($\Delta M_{\mathrm{surf}} \le 0$). Track-2 equational factoring is best suited to less-factored AI-generated proof corpora, whereas human-curated libraries reward Track-1 cross-family structural concept invention.
+  \item \textbf{Zero-Typeclass Choice for \texttt{MapComap}:} Because subobject homomorphisms span heterogeneous morphism classes (\texttt{MonoidHom}, \texttt{RingHom}, \texttt{LinearMap}, \texttt{AlgHom}, \texttt{LatticeHom}, \texttt{L.Hom}), introducing a unified morphism typeclass risks TC search diamonds. \texttt{SetLikeNext.MapComap} intentionally accepts explicit carrier equalities (\texttt{hmap}, \texttt{hcomap}) instead, keeping typeclass overhead strictly zero.
+  \item \textbf{Pinning vs.\ Live Upstream \texttt{master}:} Kernel builds in \texttt{lean\_env/mathlib\_scout} are pinned to Lean~\texttt{v4.36.0} / \texttt{mathlib4@fc4f59e5}; live \texttt{v4.37} compatibility (\texttt{IsMemLE}, \texttt{UpperScottContinuous}) is verified via \texttt{pr\_packager.py --target v4.37} and audited against \texttt{master@adb3e4e397d5}.
+  \item \textbf{Mathlib4 Community AI Policy:} While \texttt{MathAbstract} autonomously mines, synthesizes, and kernel-verifies candidate abstractions, any upstream Zulip RFC or GitHub PR submitted to \texttt{leanprover-community/mathlib4} must be authored strictly by hand, split into small reviewable PRs (starting with \texttt{PR 1a}), and carry explicit \texttt{LLM-generated} disclosure labels.
+\end{enumerate}
+\end{jdcallout}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Lean \& Mathlib4}{Lean~\texttt{v4.36.0} (\texttt{mathlib4@fc4f59e5}) strict builds (\texttt{-D warningAsError=true -D autoImplicit=false}); \texttt{v4.37} staging via \texttt{pr\_packager}.}
+  \jdreportrow{Track-1 Output}{14 modules (\texttt{11} \texttt{DirectedSupClosed} + \texttt{3} \texttt{SetLikeNext}): \texttt{423} theorems (\texttt{513} decls), \texttt{0} \texttt{\#lint}, \texttt{+0} imports, $3\to 33$ \texttt{IsCompactlyGenerated}, $-69$ LOC demo.}
+  \jdreportrow{Track-2 Output}{Phase~0 (\texttt{2,918} \texttt{Init}/\texttt{Std} decls, $-99.66\%$ boilerplate, \texttt{GO\_PHASE1}); Phase~1 (\texttt{3,693}/\texttt{1,561} \texttt{Heyting.Hom}, \texttt{0} leak, honest \texttt{HARD\_KILL}).}
+  \jdreportrow{Test Suites}{\texttt{36} Python tests (\texttt{pytest}, \texttt{ruff} 0 errors) + \texttt{8} Rust \texttt{cargo test --release} tests passing; axioms strictly $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and verification commands}{All Rust, Python, and Lean~4 audits reproduce via \texttt{cd rust\_engine \&\& cargo build --release \&\& cargo test --release}, \texttt{uv sync --group dev \&\& uv run ruff check python/ tests/ \&\& uv run python -m mathabstract.pr\_packager --audit \&\& uv run pytest tests/ -q}, and (with hydrated \texttt{mathlib\_scout} cache) \texttt{lake build DirectedSupClosed DirectedSupClosed.Sharpness SetLikeNext.BirkhoffFrink}.}
+
+\natavail{Code, proof, and data availability}{All Lean~4 PR modules (\texttt{mathlib4\_pr/}, \texttt{mathlib4\_pr\_next/}), Rust \texttt{DTS-EGAU} engine, Python FCA/MILP/packager pipeline, sealed SHA-256 manifests, and audit reports are archived at \url{https://github.com/inSeas0n/MathAbstract} (Zenodo Version DOI \href{https://doi.org/10.5281/zenodo.25062816}{10.5281/zenodo.25062816}; Concept DOI \href{https://doi.org/10.5281/zenodo.25025981}{10.5281/zenodo.25025981}~\cite{endres2026mathabstract}). Code and Lean~4 modules are licensed under Apache-2.0, manifests and reports under CC0-1.0, and this manuscript under CC-BY-4.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}, \url{https://jordanendres.com}). Developed with AI assistance from Gemini~4 Neon~xHigh; all 423 Lean~4.36.0 theorems, Batteries \texttt{\#lint} checks, transitive import-graph audits, Rust \texttt{DTS-EGAU} unit tests, sealed Phase-1 \texttt{HARD\_KILL} gates, and in-place diff replacements were independently machine-verified and human-reviewed. Any upstream Mathlib4 Zulip RFC or GitHub PR discussion is authored strictly by hand per the Mathlib4 community AI policy. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{mathlib2020}
+The mathlib Community, ``The Lean mathematical library,'' in \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP)}, 2020, pp.~367--381.
+
+\bibitem{birkhoff1948frink}
+G.~Birkhoff and O.~Frink, ``Representations of lattices by sets,'' \emph{Trans.\ Amer.\ Math.\ Soc.}, vol.~64, no.~2, pp.~299--316, 1948.
+
+\bibitem{ganter1999fca}
+B.~Ganter and R.~Wille, \emph{Formal Concept Analysis: Mathematical Foundations}. Berlin: Springer, 1999.
+
+\bibitem{guigues1986familles}
+J.-L. Guigues and V.~Duquenne, ``Familles minimales d'implications informatives r\'{e}sultant d'un tableau de donn\'{e}es binaires,'' \emph{Math.\ Sci.\ Hum.}, vol.~95, pp.~5--18, 1986.
+
+\bibitem{ellis2021dreamcoder}
+K.~Ellis et~al., ``DreamCoder: Bootstrapping inductive program synthesis with wake-sleep library learning,'' in \emph{Proc.\ PLDI}, 2021, pp.~835--850.
+
+\bibitem{bowers2023stitch}
+M.~Bowers, T.~X. Olausson, L.~Wong, G.~Grand, J.~B. Tenenbaum, K.~Ellis, and A.~Solar-Lezama, ``Top-down synthesis for library learning,'' \emph{Proc.\ ACM Program.\ Lang.\ (POPL)}, vol.~7, pp.~1182--1213, 2023.
+
+\bibitem{cao2023babble}
+D.~Cao, R.~Kunkel, C.~Nandi, M.~Willsey, Z.~Tatlock, and N.~Polikarpova, ``babble: Learning better abstractions with e-graphs and anti-unification,'' \emph{Proc.\ ACM Program.\ Lang.\ (POPL)}, vol.~7, pp.~396--424, 2023.
+
+\bibitem{willsey2021egg}
+M.~Willsey, C.~Nandi, Y.~R. Wang, O.~Flatt, Z.~Tatlock, and P.~Panchekha, ``egg: Fast and extensible equality saturation,'' \emph{Proc.\ ACM Program.\ Lang.\ (POPL)}, vol.~5, pp.~23:1--23:29, 2021.
+
+\bibitem{zhou2024refactor}
+J.~Zhou, Y.~Zhang, B.~Wei, Q.~Li, L.~Hua, and H.~Sun, ``REFACTOR: Learning to extract theorems from proofs,'' in \emph{Proc.\ ICLR}, 2024.
+
+\bibitem{huangfu2018highs}
+Q.~Huangfu and J.~A.~J. Hall, ``Parallelizing the dual revised simplex method,'' \emph{Math.\ Program.\ Comput.}, vol.~10, no.~1, pp.~119--142, 2018.
+
+\bibitem{endres2026mathabstract}
+J.~D. Endres, ``MathAbstract (\texttt{v2.0.0}): Autonomous Dual-Track Mathematical Abstraction Invention Engine for Lean~4.36.0 and Mathlib4,'' Zenodo, Dec.\ 2026, doi:10.5281/zenodo.25062816.
+\end{thebibliography}
+}
+
+\balance
+\end{document}

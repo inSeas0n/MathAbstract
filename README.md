@@ -61,6 +61,7 @@ cd lean_env/mathlib_scout && lake build DirectedSupClosed DirectedSupClosed.Shar
 - **Synthesis Results & Phase-1 Audit:** [`docs/RESULTS.md`](docs/RESULTS.md) — Complete `DirectedSupClosed` (11 modules), `SetLikeNext` (`InfClosed`, `MapComap`, `BirkhoffFrink`), `2×2` sharpness separation, and Phase-1 `HARD_KILL` details.
 - **Architecture & Upstream Staging:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Directory layout, `pr_packager.py` `v4.37` migration, and in-place `-69` LOC Mathlib4 diff demo.
 - **Reports & Upstream Roadmap:** [`mathlib4_pr/PR_ROADMAP.md`](mathlib4_pr/PR_ROADMAP.md) · [`reports/track1_fca_next_clusters.md`](reports/track1_fca_next_clusters.md) · [`reports/phase1_report.md`](reports/phase1_report.md) · [`reports/upstream_master_diff_demo.md`](reports/upstream_master_diff_demo.md).
+- **Preprint PDF (`CC-BY-4.0`, 7 pp):** [jordanendres.com/papers/mathabstract.pdf](https://jordanendres.com/papers/mathabstract.pdf) ([`paper/main.tex`](paper/main.tex))
 - **Agent & Archival Metadata:** [`llms.txt`](llms.txt) · [`AGENTS.md`](AGENTS.md) · [`CITATION.cff`](CITATION.cff) · Concept DOI [`10.5281/zenodo.25025981`](https://doi.org/10.5281/zenodo.25025981) (prior `v1.0.1`: [`25025982`](https://doi.org/10.5281/zenodo.25025982)).
 
 <details>
@@ -88,4 +89,4 @@ cd lean_env/mathlib_scout && lake build DirectedSupClosed DirectedSupClosed.Shar
 
 *AI Assistance Disclosure:* Research tooling, formalization scripts, and manuscript drafts are developed with AI assistance (Gemini 4 Neon xHigh); all mathematical statements, Lean 4 / Z3 proofs, and empirical benchmarks are independently machine-verified and human-reviewed. Any upstream Mathlib4 Zulip RFC or GitHub PR discussion is authored strictly by hand per the Mathlib4 community AI policy.
 
-*Affiliation Disclaimer:* This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+*Affiliation Disclaimer:* This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.
